@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - CIVICVIEW</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Additional styles for user dashboard */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .auth-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .auth-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 100%;
+            max-width: 900px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .auth-sidebar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: white;
+            text-align: center;
+        }
+
+        .auth-content {
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 1rem;
+            text-align: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            color: #6b7280;
+            position: relative;
+        }
+
+        .auth-tab.active {
+            color: #2563eb;
+        }
+
+        .auth-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #2563eb;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #374151;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .dashboard-header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-nav {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-nav button {
+            padding: 0.75rem 1.5rem;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .dashboard-nav button.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .report-card {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .report-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .report-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .report-status {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-progress {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .status-resolved {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .profile-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid #e5e7eb;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-right: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .auth-sidebar {
+                display: none;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-nav {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo and Brand -->
+                <a href="index.html" class="brand" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <span>CS</span>
+                    </div>
+                    <span class="brand-name">CIVICSION</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link">About us</a>
+                    <a href="contactus.html" class="nav-link">Contact us</a>
+                    <a href="users.html" class="nav-link active">User Dashboard</a>
+                    <button class="btn-primary" onclick="showReportForm()">Report Issue</button>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuToggle" class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="mobile-nav">
+                <div class="mobile-nav-content">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link">About us</a>
+                    <a href="contactus.html" class="nav-link">Contact us</a>
+                    <a href="users.html" class="nav-link active">User Dashboard</a>
+                    <button class="btn-primary mobile-btn" onclick="showReportForm()">Report Issue</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Auth Section (Login/Signup) -->
+    <section id="authSection" class="auth-section">
+        <div class="auth-container">
+            <div class="auth-sidebar">
+                <h2>Welcome to CIVICSION</h2>
+                <p>Join thousands of citizens making their communities better through civic engagement.</p>
+                <div style="margin-top: 2rem;">
+                    <div style="display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">10,000+</div>
+                            <div style="opacity: 0.8;">Active Users</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 1.5rem; font-weight: bold;">5,280</div>
+                            <div style="opacity: 0.8;">Issues Resolved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-content">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" onclick="showLogin()">Login</button>
+                    <button class="auth-tab" onclick="showSignup()">Sign Up</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm">
+                    <h2 style="margin-bottom: 1.5rem; color: #1f2937;">Welcome Back</h2>
+                    
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required>
+                    </div>
+
+                    <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center; font-weight: normal;">
+                            <input type="checkbox" style="margin-right: 0.5rem; width: auto;">
+                            Remember me
+                        </label>
+                        <a href="#" style="color: #2563eb; text-decoration: none;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                        Sign In
+                    </button>
+
+                    <div style="text-align: center; color: #6b7280;">
+                        Don't have an account? 
+                        <a href="#" onclick="showSignup()" style="color: #2563eb; text-decoration: none;">Sign up</a>
+                    </div>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signupForm" class="hidden">
+                    <h2 style="margin-bottom: 1.5rem; color: #1f2937;">Create Account</h2>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" name="firstName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" name="lastName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" name="password" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: flex; align-items: center; font-weight: normal;">
+                            <input type="checkbox" style="margin-right: 0.5rem; width: auto;" required>
+                            I agree to the Terms of Service and Privacy Policy
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 1rem;">
+                        Create Account
+                    </button>
+
+                    <div style="text-align: center; color: #6b7280;">
+                        Already have an account? 
+                        <a href="#" onclick="showLogin()" style="color: #2563eb; text-decoration: none;">Sign in</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Section -->
+    <section id="dashboardSection" class="hidden">
+        <div class="dashboard-header">
+            <div class="dashboard-container">
+                <div style="display: flex; justify-content: between; align-items: center;">
+                    <h1>User Dashboard</h1>
+                    <button class="btn-outline" onclick="logout()">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <!-- Navigation -->
+            <div class="dashboard-nav">
+                <button class="active" onclick="showSection('overview')">Overview</button>
+                <button onclick="showSection('reports')">My Reports</button>
+                <button onclick="showSection('profile')">Profile</button>
+                <button onclick="showSection('settings')">Settings</button>
+            </div>
+
+            <!-- Overview Section -->
+            <div id="overviewSection">
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div>Total Reports</div>
+                        <div style="color: #6b7280; font-size: 0.875rem;">+2 this month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8</div>
+                        <div>Resolved Issues</div>
+                        <div style="color: #059669; font-size: 0.875rem;">67% resolution rate</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">3</div>
+                        <div>In Progress</div>
+                        <div style="color: #2563eb; font-size: 0.875rem;">Avg 5 days</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">1</div>
+                        <div>Pending Review</div>
+                        <div style="color: #d97706; font-size: 0.875rem;">Within 24hrs</div>
+                    </div>
+                </div>
+
+                <div style="background: white; border-radius: 12px; padding: 1.5rem; border: 1px solid #e5e7eb;">
+                    <h3 style="margin-bottom: 1rem;">Recent Activity</h3>
+                    <div class="report-card">
+                        <div class="report-header">
+                            <div>
+                                <h4>Pothole on Main Street</h4>
+                                <p style="color: #6b7280; margin: 0;">Reported 2 days ago</p>
+                            </div>
+                            <span class="report-status status-progress">In Progress</span>
+                        </div>
+                        <p>Large pothole causing traffic issues near the intersection of Main St and Oak Ave.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="hidden">
+                <div style="display: flex; justify-content: between; align-items: center; margin-bottom: 2rem;">
+                    <h2>My Reports</h2>
+                    <button class="btn-primary" onclick="showReportForm()">
+                        <i class="fas fa-plus"></i> New Report
+                    </button>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div>
+                            <h4>Broken Streetlight</h4>
+                            <p style="color: #6b7280; margin: 0;">Reported on Dec 15, 2024</p>
+                        </div>
+                        <span class="report-status status-resolved">Resolved</span>
+                    </div>
+                    <p>Streetlight not working on Elm Street, creating safety concerns for pedestrians.</p>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <small style="color: #059669;"><i class="fas fa-check-circle"></i> Resolved on Dec 18, 2024</small>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div>
+                            <h4>Pothole on Main Street</h4>
+                            <p style="color: #6b7280; margin: 0;">Reported on Dec 12, 2024</p>
+                        </div>
+                        <span class="report-status status-progress">In Progress</span>
+                    </div>
+                    <p>Large pothole causing traffic issues near the intersection of Main St and Oak Ave.</p>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <small style="color: #2563eb;"><i class="fas fa-tools"></i> Work scheduled for Dec 20, 2024</small>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <div class="report-header">
+                        <div>
+                            <h4>Overflowing Trash Bin</h4>
+                            <p style="color: #6b7280; margin: 0;">Reported on Dec 10, 2024</p>
+                        </div>
+                        <span class="report-status status-pending">Pending</span>
+                    </div>
+                    <p>Public trash bin in Central Park is overflowing and needs immediate attention.</p>
+                    <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                        <small style="color: #d97706;"><i class="fas fa-clock"></i> Waiting for department assignment</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <div id="profileSection" class="hidden">
+                <div class="profile-section">
+                    <div class="profile-header">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div>
+                            <h2>John Doe</h2>
+                            <p style="color: #6b7280; margin: 0;">Member since January 2024</p>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                        <div>
+                            <h3>Personal Information</h3>
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" value="John Doe" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address</label>
+                                <input type="email" value="john.doe@email.com" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="tel" value="+1 (555) 123-4567" readonly>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3>Account Statistics</h3>
+                            <div style="background: #f9fafb; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between;">
+                                    <span>Total Reports:</span>
+                                    <strong>12</strong>
+                                </div>
+                            </div>
+                            <div style="background: #f9fafb; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between;">
+                                    <span>Resolved Issues:</span>
+                                    <strong>8</strong>
+                                </div>
+                            </div>
+                            <div style="background: #f9fafb; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;">
+                                <div style="display: flex; justify-content: between;">
+                                    <span>Community Impact:</span>
+                                    <strong>High</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settingsSection" class="hidden">
+                <div class="profile-section">
+                    <h2>Account Settings</h2>
+                    
+                    <div style="margin-bottom: 2rem;">
+                        <h3>Notification Preferences</h3>
+                        <div style="space-y: 1rem;">
+                            <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <input type="checkbox" checked style="margin-right: 0.5rem; width: auto;">
+                                Email notifications for report updates
+                            </label>
+                            <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <input type="checkbox" checked style="margin-right: 0.5rem; width: auto;">
+                                SMS notifications for urgent updates
+                            </label>
+                            <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <input type="checkbox" style="margin-right: 0.5rem; width: auto;">
+                                Weekly community digest
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <h3>Privacy Settings</h3>
+                        <div style="space-y: 1rem;">
+                            <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <input type="checkbox" checked style="margin-right: 0.5rem; width: auto;">
+                                Make my reports public
+                            </label>
+                            <label style="display: flex; align-items: center; margin-bottom: 1rem;">
+                                <input type="checkbox" style="margin-right: 0.5rem; width: auto;">
+                                Allow contact from government officials
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="border-top: 1px solid #e5e7eb; padding-top: 2rem;">
+                        <h3 style="color: #dc2626;">Danger Zone</h3>
+                        <p style="color: #6b7280; margin-bottom: 1rem;">
+                            Once you delete your account, there is no going back. Please be certain.
+                        </p>
+                        <button style="background: #dc2626; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px;">
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="brand">
+                        <div class="logo">
+                            <span>CS</span>
+                        </div>
+                        <span class="brand-name">CIVICSION</span>
+                    </div>
+                    <p class="footer-description">
+                        Empowering citizens to improve their communities through civic engagement.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- For Citizens -->
+                <div class="footer-column">
+                    <h3>For Citizens</h3>
+                    <ul>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="#">Report an Issue</a></li>
+                        <li><a href="#">View Map</a></li>
+                        <li><a href="#">Track Progress</a></li>
+                    </ul>
+                </div>
+
+                <!-- For Municipalities -->
+                <div class="footer-column">
+                    <h3>For Municipalities</h3>
+                    <ul>
+                        <li><a href="#">Admin Dashboard</a></li>
+                        <li><a href="#">Analytics</a></li>
+                        <li><a href="#">Department Management</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 CIVICSION. Making communities better together.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Authentication and dashboard functionality
+        function showLogin() {
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('signupForm').classList.add('hidden');
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.auth-tab')[0].classList.add('active');
+        }
+
+        function showSignup() {
+            document.getElementById('signupForm').classList.remove('hidden');
+            document.getElementById('loginForm').classList.add('hidden');
+            document.querySelectorAll('.auth-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.auth-tab')[1].classList.add('active');
+        }
+
+        function showDashboard() {
+            document.getElementById('authSection').classList.add('hidden');
+            document.getElementById('dashboardSection').classList.remove('hidden');
+        }
+
+        function logout() {
+            document.getElementById('dashboardSection').classList.add('hidden');
+            document.getElementById('authSection').classList.remove('hidden');
+            showLogin();
+        }
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.getElementById('overviewSection').classList.add('hidden');
+            document.getElementById('reportsSection').classList.add('hidden');
+            document.getElementById('profileSection').classList.add('hidden');
+            document.getElementById('settingsSection').classList.add('hidden');
+            
+            // Show selected section
+            document.getElementById(sectionName + 'Section').classList.remove('hidden');
+            
+            // Update navigation
+            document.querySelectorAll('.dashboard-nav button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function showReportForm() {
+            alert('Report form functionality would open here. This would integrate with the main reporting system.');
+        }
+
+        // Form submissions
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate login
+            setTimeout(() => {
+                showDashboard();
+            }, 1000);
+        });
+
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simulate signup
+            setTimeout(() => {
+                showDashboard();
+            }, 1000);
+        });
+
+        // Check if user is already logged in (for demo purposes, always show auth)
+        // In a real app, this would check authentication status
+        document.addEventListener('DOMContentLoaded', function() {
+            // For demo, always start with auth section
+            showLogin();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Started - CIVICVIEW</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Custom styles for the login page */
+        .user-type-card {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .user-type-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .user-type-card.selected {
+            border: 2px solid #3B82F6;
+            background-color: #EFF6FF;
+        }
+        .user-type-card.selected.admin {
+            border-color: #8B5CF6;
+            background-color: #F3F0FF;
+        }
+        .btn-primary {
+            background-color: #3B82F6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #2563EB;
+        }
+        .btn-primary.admin {
+            background-color: #8B5CF6;
+        }
+        .btn-primary.admin:hover {
+            background-color: #7C3AED;
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #6B7280;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid #D1D5DB;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #F9FAFB;
+            color: #374151;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .tab-button {
+            flex: 1;
+            padding: 12px;
+            background-color: #F3F4F6;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tab-button.active {
+            background-color: white;
+            color: #3B82F6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        .icon-lg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+        
+        /* Admin Dashboard Styles */
+        .admin-tab-btn {
+            border: none;
+            background: #f3f4f6;
+            color: #6b7280;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+        .admin-tab-btn.active {
+            background: white;
+            color: #3b82f6;
+            border-bottom: 2px solid #3b82f6;
+        }
+        .admin-tab-btn:hover:not(.active) {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .admin-tab-content {
+            display: block;
+        }
+        .admin-tab-content.hidden {
+            display: none;
+        }
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .status-reported { background: #f3f4f6; color: #374151; }
+        .status-acknowledged { background: #fef3c7; color: #d97706; }
+        .status-in-progress { background: #dbeafe; color: #2563eb; }
+        .status-resolved { background: #d1fae5; color: #059669; }
+        .status-rejected { background: #fee2e2; color: #dc2626; }
+        .priority-low { background: #d1fae5; color: #059669; }
+        .priority-medium { background: #fef3c7; color: #d97706; }
+        .priority-high { background: #fed7aa; color: #ea580c; }
+        .priority-critical { background: #fee2e2; color: #dc2626; }
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f3f4f6;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #3b82f6;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">CIVICSION</a>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="aboutus.html" class="text-gray-700 hover:text-blue-600 transition-colors">About Us</a>
+                    <a href="contactus.html" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+                
+                <!-- User Options -->
+                <div class="flex items-center space-x-4">
+                    <button id="getStartedBtn" class="btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Get Started Modal -->
+    <div id="getStartedModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="p-8">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex-1"></div>
+                    <h2 class="text-3xl font-bold text-gray-900">Get Started with CIVICVIEW</h2>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                <p class="text-center text-gray-600 text-lg mb-8">
+                    Choose your access type to begin reporting and managing civic issues in your community
+                </p>
+
+                <!-- User Type Selection -->
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Citizen Portal -->
+                    <div class="user-type-card bg-white rounded-lg p-8 border-2 border-gray-200" data-type="user">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="icon-lg text-blue-600" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Citizen Portal</h3>
+                            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">For Community Members</span>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-blue-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Report Issues</h4>
+                                    <p class="text-sm text-gray-600">Submit civic problems with photos and location data</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-blue-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Track Progress</h4>
+                                    <p class="text-sm text-gray-600">Monitor the status of your reported issues</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-blue-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Community Map</h4>
+                                    <p class="text-sm text-gray-600">View reported issues in your neighborhood</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="selected-indicator hidden">
+                                <svg class="icon text-blue-600 mx-auto mb-2" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-600">Perfect for residents who want to report local issues</p>
+                        </div>
+                    </div>
+
+                    <!-- Admin Portal -->
+                    <div class="user-type-card bg-white rounded-lg p-8 border-2 border-gray-200" data-type="admin">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="icon-lg text-purple-600" viewBox="0 0 24 24">
+                                    <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H16V18H8V11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Admin Portal</h3>
+                            <span class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">For Government Officials</span>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-purple-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Dashboard Analytics</h4>
+                                    <p class="text-sm text-gray-600">Monitor system performance and statistics</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-purple-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Manage Reports</h4>
+                                    <p class="text-sm text-gray-600">Review, assign, and update issue status</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-purple-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Track All Issues</h4>
+                                    <p class="text-sm text-gray-600">Comprehensive mapping and progress tracking</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="selected-indicator hidden">
+                                <svg class="icon text-purple-600 mx-auto mb-2" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-600">For municipal staff and government administrators</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
+                    <button id="cancelBtn" class="btn-secondary">Cancel</button>
+                    <button id="continueBtn" class="btn-primary" disabled>Select an Option</button>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="pt-6 border-t border-gray-200">
+                    <div class="text-center">
+                        <p class="text-sm text-gray-600 mb-2">
+                            <strong>Note:</strong> You can only be logged in as one user type at a time.
+                        </p>
+                        <p class="text-xs text-gray-500">
+                            Switching between Citizen and Admin access will require separate authentication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center py-12 px-4 hidden">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Login Header -->
+            <div class="text-center">
+                <div id="userTypeIcon" class="flex items-center justify-center mb-4">
+                    <!-- Icon will be inserted here -->
+                </div>
+                <h2 id="loginTitle" class="text-3xl font-bold text-gray-900">Citizen Portal Login</h2>
+                <p id="loginSubtitle" class="mt-2 text-gray-600">Sign in to your account or create a new one</p>
+                <div id="userTypeBadge" class="mt-3">
+                    <!-- Badge will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Login/Signup Card -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6">
+                    <!-- Tabs -->
+                    <div class="flex bg-gray-100 rounded-lg mb-6">
+                        <button id="loginTab" class="tab-button active rounded-l-lg">Login</button>
+                        <button id="signupTab" class="tab-button rounded-r-lg">Sign Up</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="space-y-4">
+                        <div>
+                            <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input id="loginEmail" type="email" class="input-field" placeholder="Enter your email" required>
+                        </div>
+                        <div>
+                            <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input id="loginPassword" type="password" class="input-field" placeholder="Enter your password" required>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300">
+                                <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                            </label>
+                            <a href="#" class="text-sm text-blue-600 hover:text-blue-500">Forgot password?</a>
+                        </div>
+                        <button type="submit" id="loginSubmitBtn" class="btn-primary w-full">Sign In</button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signupForm" class="space-y-4 hidden">
+                        <div>
+                            <label for="signupName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input id="signupName" type="text" class="input-field" placeholder="Enter your full name" required>
+                        </div>
+                        <div>
+                            <label for="signupEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input id="signupEmail" type="email" class="input-field" placeholder="Enter your email" required>
+                        </div>
+                        <div>
+                            <label for="signupPhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input id="signupPhone" type="tel" class="input-field" placeholder="Enter your phone number" required>
+                        </div>
+                        <div>
+                            <label for="signupPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input id="signupPassword" type="password" class="input-field" placeholder="Create a password" required>
+                        </div>
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                            <input id="confirmPassword" type="password" class="input-field" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" required class="rounded border-gray-300">
+                            <span class="ml-2 text-sm text-gray-600">
+                                I agree to the <a href="#" class="text-blue-600 hover:text-blue-500">Terms of Service</a> and <a href="#" class="text-blue-600 hover:text-blue-500">Privacy Policy</a>
+                            </span>
+                        </div>
+                        <button type="submit" id="signupSubmitBtn" class="btn-primary w-full">Create Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center space-y-4">
+                <button id="backToSelectionBtn" class="flex items-center gap-2 mx-auto text-gray-600 hover:text-gray-900 bg-transparent border-none cursor-pointer">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Back to User Selection
+                </button>
+                <p class="text-sm text-gray-600">
+                    Need help? <a href="contactus.html" class="text-blue-600 hover:text-blue-500">Contact Support</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (Hidden by default) -->
+    <div id="adminDashboard" class="min-h-screen bg-gray-50 hidden">
+        <!-- Admin Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <div class="flex items-center">
+                        <span class="text-2xl font-bold text-purple-600">CIVICSION</span>
+                        <span class="ml-4 text-lg text-gray-600">Admin Portal</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-sm text-gray-600">Welcome, Admin</span>
+                        <button id="adminLogoutBtn" class="btn-secondary">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Content -->
+        <div class="max-w-7xl mx-auto p-6">
+            <!-- Dashboard Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900">Admin Dashboard</h1>
+                <p class="text-gray-600">Manage and monitor all civic issue reports</p>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+                <div class="flex">
+                    <button class="admin-tab-btn active px-6 py-3 text-sm font-medium rounded-l-lg" data-tab="dashboard">Dashboard</button>
+                    <button class="admin-tab-btn px-6 py-3 text-sm font-medium" data-tab="reports">All Reports</button>
+                    <button class="admin-tab-btn px-6 py-3 text-sm font-medium" data-tab="track">Track Progress</button>
+                    <button class="admin-tab-btn px-6 py-3 text-sm font-medium rounded-r-lg" data-tab="analytics">Analytics</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Tab Content -->
+            <div id="admin-dashboard-tab" class="admin-tab-content">
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Total Reports</p>
+                                <p class="text-3xl font-bold" id="total-reports">6</p>
+                            </div>
+                            <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Resolved</p>
+                                <p class="text-3xl font-bold text-green-600" id="resolved-reports">1</p>
+                            </div>
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">In Progress</p>
+                                <p class="text-3xl font-bold text-blue-600" id="inprogress-reports">2</p>
+                            </div>
+                            <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,6A1.5,1.5 0 0,1 13.5,7.5A1.5,1.5 0 0,1 12,9A1.5,1.5 0 0,1 10.5,7.5A1.5,1.5 0 0,1 12,6M20.2,18.5C19.57,17.04 15.54,16 12,16C8.46,16 4.43,17.04 3.8,18.5"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Critical Issues</p>
+                                <p class="text-3xl font-bold text-red-600" id="critical-reports">1</p>
+                            </div>
+                            <svg class="w-8 h-8 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Avg Response Time</p>
+                                <p class="text-2xl font-bold">2.3 days</p>
+                            </div>
+                            <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Resolution Rate</p>
+                                <p class="text-2xl font-bold">78%</p>
+                            </div>
+                            <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Pending Reports</p>
+                                <p class="text-2xl font-bold" id="pending-reports">3</p>
+                            </div>
+                            <svg class="w-6 h-6 text-orange-600" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12,2C13.1,2 14,2.9 14,4C14,5.1 13.1,6 12,6C10.9,6 10,5.1 10,4C10,2.9 10.9,2 12,2M21,9V7L15,1H5C3.89,1 3,1.89 3,3V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V9M12,19L8,15H10.5V10H13.5V15H16"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Reports -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold">Recent Reports</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="recent-reports-list" class="space-y-4">
+                            <!-- Recent reports will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab Content -->
+            <div id="admin-reports-tab" class="admin-tab-content hidden">
+                <!-- Search and Filters -->
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 mb-6">
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <input 
+                            type="text" 
+                            id="reports-search" 
+                            placeholder="Search reports..." 
+                            class="input-field flex-1"
+                        />
+                        <select id="status-filter" class="input-field w-full sm:w-40">
+                            <option value="all">All Status</option>
+                            <option value="reported">Reported</option>
+                            <option value="acknowledged">Acknowledged</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="resolved">Resolved</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                        <select id="priority-filter" class="input-field w-full sm:w-40">
+                            <option value="all">All Priority</option>
+                            <option value="critical">Critical</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                        <select id="category-filter" class="input-field w-full sm:w-40">
+                            <option value="all">All Categories</option>
+                            <option value="potholes">Potholes</option>
+                            <option value="street-lighting">Street Lighting</option>
+                            <option value="sanitation">Sanitation</option>
+                            <option value="water-drainage">Water & Drainage</option>
+                            <option value="public-property">Public Property</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Reports Table -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Report ID</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Progress</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reports-table-body" class="bg-white divide-y divide-gray-200">
+                                <!-- Reports will be populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Track Progress Tab Content -->
+            <div id="admin-track-tab" class="admin-tab-content hidden">
+                <!-- Community Issues Map -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-6">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="text-lg font-semibold">Community Issues Map</h3>
+                                <p class="text-sm text-gray-600">6 issues • Powered by Google Maps</p>
+                            </div>
+                            <button class="btn-primary" onclick="openGoogleMaps()">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                Open in Google Maps
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <!-- Map Placeholder -->
+                        <div class="bg-gray-100 rounded-lg p-8 text-center mb-4">
+                            <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            <p class="text-gray-600 mb-4">
+                                Interactive map showing all reported civic issues with real-time status updates
+                            </p>
+                            <button class="btn-primary" onclick="openGoogleMaps()">
+                                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                View Full Map
+                            </button>
+                        </div>
+
+                        <!-- Map Features -->
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="text-center p-4 border rounded-lg">
+                                <svg class="w-8 h-8 text-blue-500 mx-auto mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,6A1.5,1.5 0 0,1 13.5,7.5A1.5,1.5 0 0,1 12,9A1.5,1.5 0 0,1 10.5,7.5A1.5,1.5 0 0,1 12,6M20.2,18.5C19.57,17.04 15.54,16 12,16C8.46,16 4.43,17.04 3.8,18.5"/>
+                                </svg>
+                                <h4 class="font-medium">Real-time Updates</h4>
+                                <p class="text-sm text-gray-600">Live status tracking</p>
+                            </div>
+                            <div class="text-center p-4 border rounded-lg">
+                                <svg class="w-8 h-8 text-green-500 mx-auto mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <h4 class="font-medium">GPS Precision</h4>
+                                <p class="text-sm text-gray-600">Exact coordinates</p>
+                            </div>
+                            <div class="text-center p-4 border rounded-lg">
+                                <svg class="w-8 h-8 text-purple-500 mx-auto mb-2" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6"/>
+                                </svg>
+                                <h4 class="font-medium">Progress Tracking</h4>
+                                <p class="text-sm text-gray-600">Visual progress indicators</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold">Recent Activity</h3>
+                    </div>
+                    <div class="p-6">
+                        <div id="recent-activity-list" class="space-y-4">
+                            <!-- Recent activity will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Tab Content -->
+            <div id="admin-analytics-tab" class="admin-tab-content hidden">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <h3 class="text-lg font-semibold">Performance Analytics</h3>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">
+                            Advanced analytics and reporting features would be implemented here, including:
+                        </p>
+                        <ul class="space-y-2 text-sm">
+                            <li>• Report trends and patterns</li>
+                            <li>• Response time analytics</li>
+                            <li>• Team performance metrics</li>
+                            <li>• Geographic heat maps</li>
+                            <li>• Category breakdown charts</li>
+                            <li>• Resolution success rates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let selectedUserType = null;
+        let currentTab = 'login';
+        
+        // Admin Portal Data
+        const mockReports = [
+            {
+                id: 'CV-2024-001',
+                title: 'Large pothole on Main Street',
+                location: '123 Main Street, Downtown',
+                status: 'in-progress',
+                priority: 'high',
+                progress: 75,
+                reportedDate: '2024-01-15',
+                lastUpdate: '2024-01-18',
+                updates: 5,
+                category: 'potholes',
+                reportedBy: 'John Doe',
+                assignedTo: 'Public Works Team A',
+                coordinates: { lat: 40.7128, lng: -74.0060 },
+                description: 'Large pothole causing traffic issues and potential vehicle damage',
+                estimatedCompletion: '2024-01-20'
+            },
+            {
+                id: 'CV-2024-002',
+                title: 'Broken streetlight on Park Avenue',
+                location: '456 Park Avenue, Midtown',
+                status: 'acknowledged',
+                priority: 'medium',
+                progress: 25,
+                reportedDate: '2024-01-16',
+                lastUpdate: '2024-01-17',
+                updates: 2,
+                category: 'street-lighting',
+                reportedBy: 'Sarah Miller',
+                assignedTo: 'Electrical Services',
+                coordinates: { lat: 40.7614, lng: -73.9776 },
+                description: 'Streetlight not functioning, creating safety concerns at night',
+                estimatedCompletion: '2024-01-22'
+            },
+            {
+                id: 'CV-2024-003',
+                title: 'Overflowing trash bin at bus stop',
+                location: '789 Broadway, Times Square',
+                status: 'reported',
+                priority: 'medium',
+                progress: 0,
+                reportedDate: '2024-01-17',
+                lastUpdate: '2024-01-17',
+                updates: 1,
+                category: 'sanitation',
+                reportedBy: 'Mike Johnson',
+                coordinates: { lat: 40.7580, lng: -73.9855 },
+                description: 'Trash bin overflowing, attracting pests and creating unsanitary conditions'
+            },
+            {
+                id: 'CV-2024-004',
+                title: 'Pothole resolved on Queens Boulevard',
+                location: '321 Queens Boulevard, Queens',
+                status: 'resolved',
+                priority: 'medium',
+                progress: 100,
+                reportedDate: '2024-01-10',
+                lastUpdate: '2024-01-14',
+                updates: 4,
+                category: 'potholes',
+                reportedBy: 'Lisa Chen',
+                assignedTo: 'Public Works Team B',
+                coordinates: { lat: 40.7282, lng: -73.7949 },
+                description: 'Pothole successfully filled and road surface restored'
+            },
+            {
+                id: 'CV-2024-005',
+                title: 'Water main leak on First Street',
+                location: '567 First Street, East Village',
+                status: 'in-progress',
+                priority: 'critical',
+                progress: 60,
+                reportedDate: '2024-01-18',
+                lastUpdate: '2024-01-19',
+                updates: 8,
+                category: 'water-drainage',
+                reportedBy: 'David Wilson',
+                assignedTo: 'Emergency Water Services',
+                coordinates: { lat: 40.7260, lng: -73.9897 },
+                description: 'Major water main leak causing flooding and service disruption',
+                estimatedCompletion: '2024-01-21'
+            },
+            {
+                id: 'CV-2024-006',
+                title: 'Graffiti on public building',
+                location: '890 City Hall Plaza, Downtown',
+                status: 'acknowledged',
+                priority: 'low',
+                progress: 10,
+                reportedDate: '2024-01-16',
+                lastUpdate: '2024-01-17',
+                updates: 1,
+                category: 'public-property',
+                reportedBy: 'Emma Brown',
+                assignedTo: 'Maintenance Crew',
+                coordinates: { lat: 40.7127, lng: -74.0059 },
+                description: 'Graffiti vandalism on city hall exterior wall'
+            }
+        ];
+
+        // DOM elements
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const getStartedModal = document.getElementById('getStartedModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const loginSection = document.getElementById('loginSection');
+        const backToSelectionBtn = document.getElementById('backToSelectionBtn');
+        const userTypeCards = document.querySelectorAll('.user-type-card');
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Get Started button
+            getStartedBtn.addEventListener('click', showGetStartedModal);
+            
+            // Modal controls
+            closeModal.addEventListener('click', hideGetStartedModal);
+            cancelBtn.addEventListener('click', hideGetStartedModal);
+            continueBtn.addEventListener('click', proceedToLogin);
+            backToSelectionBtn.addEventListener('click', backToSelection);
+            
+            // User type selection
+            userTypeCards.forEach(card => {
+                card.addEventListener('click', () => selectUserType(card.dataset.type));
+            });
+            
+            // Tab switching
+            loginTab.addEventListener('click', () => switchTab('login'));
+            signupTab.addEventListener('click', () => switchTab('signup'));
+            
+            // Form submissions
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            
+            // Close modal on overlay click
+            getStartedModal.addEventListener('click', (e) => {
+                if (e.target === getStartedModal) {
+                    hideGetStartedModal();
+                }
+            });
+        }
+
+        // Show Get Started modal
+        function showGetStartedModal() {
+            getStartedModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Hide Get Started modal
+        function hideGetStartedModal() {
+            getStartedModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            resetUserSelection();
+        }
+
+        // Reset user selection
+        function resetUserSelection() {
+            selectedUserType = null;
+            userTypeCards.forEach(card => {
+                card.classList.remove('selected');
+                const indicator = card.querySelector('.selected-indicator');
+                indicator.classList.add('hidden');
+            });
+            updateContinueButton();
+        }
+
+        // Select user type
+        function selectUserType(type) {
+            selectedUserType = type;
+            
+            // Update card states
+            userTypeCards.forEach(card => {
+                card.classList.remove('selected');
+                const indicator = card.querySelector('.selected-indicator');
+                indicator.classList.add('hidden');
+                
+                if (card.dataset.type === type) {
+                    card.classList.add('selected');
+                    if (type === 'admin') {
+                        card.classList.add('admin');
+                    }
+                    indicator.classList.remove('hidden');
+                }
+            });
+            
+            updateContinueButton();
+        }
+
+        // Update continue button
+        function updateContinueButton() {
+            if (selectedUserType) {
+                continueBtn.disabled = false;
+                continueBtn.textContent = `Continue as ${selectedUserType === 'user' ? 'Citizen' : 'Admin'}`;
+                continueBtn.classList.remove('bg-gray-400');
+                if (selectedUserType === 'admin') {
+                    continueBtn.classList.add('admin');
+                } else {
+                    continueBtn.classList.remove('admin');
+                }
+            } else {
+                continueBtn.disabled = true;
+                continueBtn.textContent = 'Select an Option';
+                continueBtn.classList.add('bg-gray-400');
+                continueBtn.classList.remove('admin');
+            }
+        }
+
+        // Proceed to login
+        function proceedToLogin() {
+            if (!selectedUserType) return;
+            
+            hideGetStartedModal();
+            showLoginSection();
+            updateLoginUI();
+        }
+
+        // Show login section
+        function showLoginSection() {
+            loginSection.classList.remove('hidden');
+        }
+
+        // Back to selection
+        function backToSelection() {
+            loginSection.classList.add('hidden');
+            showGetStartedModal();
+        }
+
+        // Update login UI based on user type
+        function updateLoginUI() {
+            const userTypeIcon = document.getElementById('userTypeIcon');
+            const loginTitle = document.getElementById('loginTitle');
+            const loginSubtitle = document.getElementById('loginSubtitle');
+            const userTypeBadge = document.getElementById('userTypeBadge');
+            const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+            const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+            
+            if (selectedUserType === 'admin') {
+                // Admin UI
+                userTypeIcon.innerHTML = `
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center">
+                        <svg class="icon-lg text-purple-600" viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H16V18H8V11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z"/>
+                        </svg>
+                    </div>
+                `;
+                loginTitle.textContent = 'Admin Portal Login';
+                loginSubtitle.textContent = 'Access the administrative dashboard';
+                userTypeBadge.innerHTML = `
+                    <span class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
+                        Government Official Access
+                    </span>
+                `;
+                loginSubmitBtn.textContent = 'Access Admin Dashboard';
+                loginSubmitBtn.classList.add('admin');
+                signupSubmitBtn.textContent = 'Create Admin Account';
+                signupSubmitBtn.classList.add('admin');
+            } else {
+                // User UI
+                userTypeIcon.innerHTML = `
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg class="icon-lg text-blue-600" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                `;
+                loginTitle.textContent = 'Citizen Portal Login';
+                loginSubtitle.textContent = 'Sign in to your account or create a new one';
+                userTypeBadge.innerHTML = `
+                    <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+                        Community Member Access
+                    </span>
+                `;
+                loginSubmitBtn.textContent = 'Sign In';
+                loginSubmitBtn.classList.remove('admin');
+                signupSubmitBtn.textContent = 'Create Account';
+                signupSubmitBtn.classList.remove('admin');
+            }
+        }
+
+        // Switch between login and signup tabs
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                signupTab.classList.add('active');
+                loginTab.classList.remove('active');
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate login process
+            console.log('Login attempt:', { email, userType: selectedUserType });
+            
+            // Redirect based on user type
+            if (selectedUserType === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'users.html';
+            }
+        }
+
+        // Handle signup form submission
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Basic validation
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Simulate signup process
+            console.log('Signup attempt:', { name, email, phone, userType: selectedUserType });
+            
+            // Redirect based on user type after successful signup
+            if (selectedUserType === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'users.html';
+            }
+        }
+
+        // Admin Dashboard Functions
+        function showAdminDashboard() {
+            // Hide all other content
+            document.getElementById('getStartedModal').classList.add('hidden');
+            document.getElementById('loginSection').classList.add('hidden');
+            
+            // Show admin dashboard
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            document.body.style.overflow = 'auto';
+            
+            // Initialize admin dashboard
+            initializeAdminDashboard();
+        }
+
+        function hideAdminDashboard() {
+            document.getElementById('adminDashboard').classList.add('hidden');
+            showGetStartedModal();
+        }
+
+        function initializeAdminDashboard() {
+            // Populate dashboard data
+            updateDashboardStats();
+            populateRecentReports();
+            populateReportsTable();
+            populateRecentActivity();
+            
+            // Setup admin tab switching
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+            });
+            
+            // Setup admin logout
+            document.getElementById('adminLogoutBtn').addEventListener('click', () => {
+                hideAdminDashboard();
+                resetUserSelection();
+            });
+            
+            // Setup search and filters
+            document.getElementById('reports-search').addEventListener('input', filterReports);
+            document.getElementById('status-filter').addEventListener('change', filterReports);
+            document.getElementById('priority-filter').addEventListener('change', filterReports);
+            document.getElementById('category-filter').addEventListener('change', filterReports);
+        }
+
+        function switchAdminTab(tabName) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.admin-tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Hide all tab contents
+            document.querySelectorAll('.admin-tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Activate selected tab
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            document.getElementById(`admin-${tabName}-tab`).classList.remove('hidden');
+        }
+
+        function updateDashboardStats() {
+            const stats = {
+                total: mockReports.length,
+                resolved: mockReports.filter(r => r.status === 'resolved').length,
+                inProgress: mockReports.filter(r => r.status === 'in-progress').length,
+                reported: mockReports.filter(r => r.status === 'reported').length,
+                acknowledged: mockReports.filter(r => r.status === 'acknowledged').length,
+                critical: mockReports.filter(r => r.priority === 'critical').length
+            };
+            
+            document.getElementById('total-reports').textContent = stats.total;
+            document.getElementById('resolved-reports').textContent = stats.resolved;
+            document.getElementById('inprogress-reports').textContent = stats.inProgress;
+            document.getElementById('critical-reports').textContent = stats.critical;
+            document.getElementById('pending-reports').textContent = stats.reported + stats.acknowledged;
+        }
+
+        function populateRecentReports() {
+            const container = document.getElementById('recent-reports-list');
+            container.innerHTML = '';
+            
+            mockReports.slice(0, 5).forEach(report => {
+                const reportDiv = document.createElement('div');
+                reportDiv.className = 'flex items-center justify-between p-4 border rounded-lg';
+                reportDiv.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div>
+                            <p class="font-medium">${report.title}</p>
+                            <p class="text-sm text-gray-600">${report.location}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <span class="status-badge priority-${report.priority}">${report.priority}</span>
+                        <span class="status-badge status-${report.status}">${getStatusLabel(report.status)}</span>
+                    </div>
+                `;
+                container.appendChild(reportDiv);
+            });
+        }
+
+        function populateReportsTable() {
+            const tbody = document.getElementById('reports-table-body');
+            tbody.innerHTML = '';
+            
+            mockReports.forEach(report => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${report.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">${report.title}</p>
+                            <p class="text-xs text-gray-500">${report.category}</p>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <svg class="w-3 h-3 mr-1 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-900">${report.location}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="status-badge status-${report.status}">${getStatusLabel(report.status)}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="status-badge priority-${report.priority}">${report.priority}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center space-x-2">
+                            <div class="progress-bar w-16">
+                                <div class="progress-fill" style="width: ${report.progress}%"></div>
+                            </div>
+                            <span class="text-xs text-gray-600">${report.progress}%</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <div class="flex space-x-2">
+                            <button class="btn-secondary text-xs" onclick="viewReport('${report.id}')">View</button>
+                            <button class="btn-secondary text-xs" onclick="openGoogleMaps('${report.location}', ${JSON.stringify(report.coordinates).replace(/"/g, '&quot;')})">Map</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function populateRecentActivity() {
+            const container = document.getElementById('recent-activity-list');
+            container.innerHTML = '';
+            
+            mockReports.slice(0, 4).forEach(report => {
+                const activityDiv = document.createElement('div');
+                activityDiv.className = 'flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50';
+                
+                const statusColor = 
+                    report.status === 'resolved' ? 'bg-green-500' :
+                    report.status === 'in-progress' ? 'bg-blue-500' :
+                    report.status === 'acknowledged' ? 'bg-yellow-500' : 'bg-gray-500';
+                
+                activityDiv.innerHTML = `
+                    <div class="flex items-center space-x-4">
+                        <div class="w-3 h-3 rounded-full ${statusColor}"></div>
+                        <div>
+                            <p class="font-medium">${report.title}</p>
+                            <p class="text-sm text-gray-600">${report.location} • Updated ${report.lastUpdate}</p>
+                        </div>
+                    </div>
+                    <button class="btn-secondary text-xs" onclick="openGoogleMaps('${report.location}', ${JSON.stringify(report.coordinates).replace(/"/g, '&quot;')})">
+                        <svg class="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        View
+                    </button>
+                `;
+                container.appendChild(activityDiv);
+            });
+        }
+
+        function filterReports() {
+            const searchTerm = document.getElementById('reports-search').value.toLowerCase();
+            const statusFilter = document.getElementById('status-filter').value;
+            const priorityFilter = document.getElementById('priority-filter').value;
+            const categoryFilter = document.getElementById('category-filter').value;
+            
+            const filteredReports = mockReports.filter(report => {
+                const matchesSearch = report.title.toLowerCase().includes(searchTerm) ||
+                                   report.location.toLowerCase().includes(searchTerm) ||
+                                   report.reportedBy.toLowerCase().includes(searchTerm);
+                const matchesStatus = statusFilter === 'all' || report.status === statusFilter;
+                const matchesPriority = priorityFilter === 'all' || report.priority === priorityFilter;
+                const matchesCategory = categoryFilter === 'all' || report.category === categoryFilter;
+                
+                return matchesSearch && matchesStatus && matchesPriority && matchesCategory;
+            });
+            
+            // Update table with filtered results
+            const tbody = document.getElementById('reports-table-body');
+            tbody.innerHTML = '';
+            
+            filteredReports.forEach(report => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${report.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div>
+                            <p class="text-sm font-medium text-gray-900">${report.title}</p>
+                            <p class="text-xs text-gray-500">${report.category}</p>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center">
+                            <svg class="w-3 h-3 mr-1 text-gray-400" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            <span class="text-sm text-gray-900">${report.location}</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="status-badge status-${report.status}">${getStatusLabel(report.status)}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <span class="status-badge priority-${report.priority}">${report.priority}</span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                        <div class="flex items-center space-x-2">
+                            <div class="progress-bar w-16">
+                                <div class="progress-fill" style="width: ${report.progress}%"></div>
+                            </div>
+                            <span class="text-xs text-gray-600">${report.progress}%</span>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <div class="flex space-x-2">
+                            <button class="btn-secondary text-xs" onclick="viewReport('${report.id}')">View</button>
+                            <button class="btn-secondary text-xs" onclick="openGoogleMaps('${report.location}', ${JSON.stringify(report.coordinates).replace(/"/g, '&quot;')})">Map</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusLabel(status) {
+            return status.charAt(0).toUpperCase() + status.slice(1).replace('-', ' ');
+        }
+
+        function openGoogleMaps(location, coordinates) {
+            let url = 'https://www.google.com/maps/search/';
+            
+            if (coordinates && coordinates.lat && coordinates.lng) {
+                url += `@${coordinates.lat},${coordinates.lng},15z`;
+            } else if (location) {
+                url += encodeURIComponent(location);
+            } else {
+                url += 'civic+issues+reported+community';
+            }
+            
+            window.open(url, '_blank');
+        }
+
+        function viewReport(reportId) {
+            const report = mockReports.find(r => r.id === reportId);
+            if (report) {
+                alert(`Report Details:\n\nID: ${report.id}\nTitle: ${report.title}\nLocation: ${report.location}\nStatus: ${getStatusLabel(report.status)}\nPriority: ${report.priority}\nProgress: ${report.progress}%\nReported by: ${report.reportedBy}\nAssigned to: ${report.assignedTo || 'Unassigned'}\nDescription: ${report.description}`);
+            }
+        }
+
+        // Update the handleLogin function to support admin dashboard
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Basic validation
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Simulate login process
+            console.log('Login attempt:', { email, userType: selectedUserType });
+            
+            // Redirect based on user type
+            if (selectedUserType === 'admin') {
+                showAdminDashboard();
+            } else {
+                window.location.href = 'users.html';
+            }
+        }
+
+        // Update the handleSignup function to support admin dashboard
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Basic validation
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Simulate signup process
+            console.log('Signup attempt:', { name, email, phone, userType: selectedUserType });
+            
+            // Redirect based on user type after successful signup
+            if (selectedUserType === 'admin') {
+                showAdminDashboard();
+            } else {
+                window.location.href = 'users.html';
+            }
+        }
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initializeEventListeners);
+
+        // Auto-open Get Started modal when page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            showGetStartedModal();
+        });
+    </script>
+</body>
+</html>

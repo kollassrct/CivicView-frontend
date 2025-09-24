@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - CIVICVIEW</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Custom styles for the login page */
+        .user-type-card {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .user-type-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .user-type-card.selected {
+            border: 2px solid #3B82F6;
+            background-color: #EFF6FF;
+        }
+        .user-type-card.selected.admin {
+            border-color: #8B5CF6;
+            background-color: #F3F0FF;
+        }
+        .btn-primary {
+            background-color: #3B82F6;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary:hover {
+            background-color: #2563EB;
+        }
+        .btn-primary.admin {
+            background-color: #8B5CF6;
+        }
+        .btn-primary.admin:hover {
+            background-color: #7C3AED;
+        }
+        .btn-secondary {
+            background-color: transparent;
+            color: #6B7280;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid #D1D5DB;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-secondary:hover {
+            background-color: #F9FAFB;
+            color: #374151;
+        }
+        .input-field {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #D1D5DB;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.2s;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        .tab-button {
+            flex: 1;
+            padding: 12px;
+            background-color: #F3F4F6;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .tab-button.active {
+            background-color: white;
+            color: #3B82F6;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .icon {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+        .icon-lg {
+            width: 32px;
+            height: 32px;
+            fill: currentColor;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-blue-600">CIVICVIEW</a>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="aboutus.html" class="text-gray-700 hover:text-blue-600 transition-colors">About Us</a>
+                    <a href="contactus.html" class="text-gray-700 hover:text-blue-600 transition-colors">Contact</a>
+                </nav>
+                
+                <!-- User Options -->
+                <div class="flex items-center space-x-4">
+                    <button id="getStartedBtn" class="btn-primary">Get Started</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Get Started Modal -->
+    <div id="getStartedModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="p-8">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex-1"></div>
+                    <h2 class="text-3xl font-bold text-gray-900">Get Started with CIVICSION</h2>
+                    <button id="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">✕</button>
+                </div>
+                <p class="text-center text-gray-600 text-lg mb-8">
+                    Choose your access type to begin reporting and managing civic issues in your community
+                </p>
+
+                <!-- User Type Selection -->
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <!-- Citizen Portal -->
+                    <div class="user-type-card bg-white rounded-lg p-8 border-2 border-gray-200" data-type="user">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="icon-lg text-blue-600" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Citizen Portal</h3>
+                            <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">For Community Members</span>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-blue-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Report Issues</h4>
+                                    <p class="text-sm text-gray-600">Submit civic problems with photos and location data</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-blue-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Track Progress</h4>
+                                    <p class="text-sm text-gray-600">Monitor the status of your reported issues</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-blue-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Community Map</h4>
+                                    <p class="text-sm text-gray-600">View reported issues in your neighborhood</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="selected-indicator hidden">
+                                <svg class="icon text-blue-600 mx-auto mb-2" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-600">Perfect for residents who want to report local issues</p>
+                        </div>
+                    </div>
+
+                    <!-- Admin Portal -->
+                    <div class="user-type-card bg-white rounded-lg p-8 border-2 border-gray-200" data-type="admin">
+                        <div class="text-center mb-6">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="icon-lg text-purple-600" viewBox="0 0 24 24">
+                                    <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H16V18H8V11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-2xl font-bold text-gray-900 mb-2">Admin Portal</h3>
+                            <span class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">For Government Officials</span>
+                        </div>
+
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-purple-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M22,21H2V3H4V19H6V10H10V19H12V6H16V19H18V14H22V21Z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Dashboard Analytics</h4>
+                                    <p class="text-sm text-gray-600">Monitor system performance and statistics</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-purple-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Manage Reports</h4>
+                                    <p class="text-sm text-gray-600">Review, assign, and update issue status</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-3">
+                                <svg class="icon text-purple-600 mt-1" viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <div>
+                                    <h4 class="font-semibold text-gray-900">Track All Issues</h4>
+                                    <p class="text-sm text-gray-600">Comprehensive mapping and progress tracking</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <div class="selected-indicator hidden">
+                                <svg class="icon text-purple-600 mx-auto mb-2" viewBox="0 0 24 24">
+                                    <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-600">For municipal staff and government administrators</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-6">
+                    <button id="cancelBtn" class="btn-secondary">Cancel</button>
+                    <button id="continueBtn" class="btn-primary" disabled>Select an Option</button>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="pt-6 border-t border-gray-200">
+                    <div class="text-center">
+                        <p class="text-sm text-gray-600 mb-2">
+                            <strong>Note:</strong> You can only be logged in as one user type at a time.
+                        </p>
+                        <p class="text-xs text-gray-500">
+                            Switching between Citizen and Admin access will require separate authentication.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div id="loginSection" class="min-h-screen flex items-center justify-center py-12 px-4 hidden">
+        <div class="max-w-md w-full space-y-8">
+            <!-- Login Header -->
+            <div class="text-center">
+                <div id="userTypeIcon" class="flex items-center justify-center mb-4">
+                    <!-- Icon will be inserted here -->
+                </div>
+                <h2 id="loginTitle" class="text-3xl font-bold text-gray-900">Citizen Portal Login</h2>
+                <p id="loginSubtitle" class="mt-2 text-gray-600">Sign in to your account or create a new one</p>
+                <div id="userTypeBadge" class="mt-3">
+                    <!-- Badge will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Login/Signup Card -->
+            <div class="bg-white rounded-lg shadow-lg">
+                <div class="p-6">
+                    <!-- Tabs -->
+                    <div class="flex bg-gray-100 rounded-lg mb-6">
+                        <button id="loginTab" class="tab-button active rounded-l-lg">Login</button>
+                        <button id="signupTab" class="tab-button rounded-r-lg">Sign Up</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="space-y-4">
+                        <div>
+                            <label for="loginEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input id="loginEmail" type="email" class="input-field" placeholder="Enter your email" required>
+                        </div>
+                        <div>
+                            <label for="loginPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input id="loginPassword" type="password" class="input-field" placeholder="Enter your password" required>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300">
+                                <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                            </label>
+                            <a href="#" class="text-sm text-blue-600 hover:text-blue-500">Forgot password?</a>
+                        </div>
+                        <button type="submit" id="loginSubmitBtn" class="btn-primary w-full">Sign In</button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signupForm" class="space-y-4 hidden">
+                        <div>
+                            <label for="signupName" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+                            <input id="signupName" type="text" class="input-field" placeholder="Enter your full name" required>
+                        </div>
+                        <div>
+                            <label for="signupEmail" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                            <input id="signupEmail" type="email" class="input-field" placeholder="Enter your email" required>
+                        </div>
+                        <div>
+                            <label for="signupPhone" class="block text-sm font-medium text-gray-700 mb-1">Phone Number</label>
+                            <input id="signupPhone" type="tel" class="input-field" placeholder="Enter your phone number" required>
+                        </div>
+                        <div>
+                            <label for="signupPassword" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                            <input id="signupPassword" type="password" class="input-field" placeholder="Create a password" required>
+                        </div>
+                        <div>
+                            <label for="confirmPassword" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+                            <input id="confirmPassword" type="password" class="input-field" placeholder="Confirm your password" required>
+                        </div>
+                        <div class="flex items-center">
+                            <input type="checkbox" required class="rounded border-gray-300">
+                            <span class="ml-2 text-sm text-gray-600">
+                                I agree to the <a href="#" class="text-blue-600 hover:text-blue-500">Terms of Service</a> and <a href="#" class="text-blue-600 hover:text-blue-500">Privacy Policy</a>
+                            </span>
+                        </div>
+                        <button type="submit" id="signupSubmitBtn" class="btn-primary w-full">Create Account</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center space-y-4">
+                <button id="backToSelectionBtn" class="flex items-center gap-2 mx-auto text-gray-600 hover:text-gray-900 bg-transparent border-none cursor-pointer">
+                    <svg class="icon" viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                    Back to User Selection
+                </button>
+                <p class="text-sm text-gray-600">
+                    Need help? <a href="contactus.html" class="text-blue-600 hover:text-blue-500">Contact Support</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let selectedUserType = null;
+        let currentTab = 'login';
+
+        // DOM elements
+        const getStartedBtn = document.getElementById('getStartedBtn');
+        const getStartedModal = document.getElementById('getStartedModal');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const continueBtn = document.getElementById('continueBtn');
+        const loginSection = document.getElementById('loginSection');
+        const backToSelectionBtn = document.getElementById('backToSelectionBtn');
+        const userTypeCards = document.querySelectorAll('.user-type-card');
+        const loginTab = document.getElementById('loginTab');
+        const signupTab = document.getElementById('signupTab');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+
+        // Initialize event listeners
+        function initializeEventListeners() {
+            // Get Started button
+            getStartedBtn.addEventListener('click', showGetStartedModal);
+            
+            // Modal controls
+            closeModal.addEventListener('click', hideGetStartedModal);
+            cancelBtn.addEventListener('click', hideGetStartedModal);
+            continueBtn.addEventListener('click', proceedToLogin);
+            backToSelectionBtn.addEventListener('click', backToSelection);
+            
+            // User type selection
+            userTypeCards.forEach(card => {
+                card.addEventListener('click', () => selectUserType(card.dataset.type));
+            });
+            
+            // Tab switching
+            loginTab.addEventListener('click', () => switchTab('login'));
+            signupTab.addEventListener('click', () => switchTab('signup'));
+            
+            // Form submissions
+            loginForm.addEventListener('submit', handleLogin);
+            signupForm.addEventListener('submit', handleSignup);
+            
+            // Close modal on overlay click
+            getStartedModal.addEventListener('click', (e) => {
+                if (e.target === getStartedModal) {
+                    hideGetStartedModal();
+                }
+            });
+        }
+
+        // Show Get Started modal
+        function showGetStartedModal() {
+            getStartedModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Hide Get Started modal
+        function hideGetStartedModal() {
+            getStartedModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+            resetUserSelection();
+        }
+
+        // Reset user selection
+        function resetUserSelection() {
+            selectedUserType = null;
+            userTypeCards.forEach(card => {
+                card.classList.remove('selected');
+                const indicator = card.querySelector('.selected-indicator');
+                indicator.classList.add('hidden');
+            });
+            updateContinueButton();
+        }
+
+        // Select user type
+        function selectUserType(type) {
+            selectedUserType = type;
+            
+            // Update card states
+            userTypeCards.forEach(card => {
+                card.classList.remove('selected');
+                const indicator = card.querySelector('.selected-indicator');
+                indicator.classList.add('hidden');
+                
+                if (card.dataset.type === type) {
+                    card.classList.add('selected');
+                    if (type === 'admin') {
+                        card.classList.add('admin');
+                    }
+                    indicator.classList.remove('hidden');
+                }
+            });
+            
+            updateContinueButton();
+        }
+
+        // Update continue button
+        function updateContinueButton() {
+            if (selectedUserType) {
+                continueBtn.disabled = false;
+                continueBtn.textContent = `Continue as ${selectedUserType === 'user' ? 'Citizen' : 'Admin'}`;
+                continueBtn.classList.remove('bg-gray-400');
+                if (selectedUserType === 'admin') {
+                    continueBtn.classList.add('admin');
+                } else {
+                    continueBtn.classList.remove('admin');
+                }
+            } else {
+                continueBtn.disabled = true;
+                continueBtn.textContent = 'Select an Option';
+                continueBtn.classList.add('bg-gray-400');
+                continueBtn.classList.remove('admin');
+            }
+        }
+
+        // Proceed to login
+        function proceedToLogin() {
+            if (!selectedUserType) return;
+            
+            hideGetStartedModal();
+            showLoginSection();
+            updateLoginUI();
+        }
+
+        // Show login section
+        function showLoginSection() {
+            loginSection.classList.remove('hidden');
+        }
+
+        // Back to selection
+        function backToSelection() {
+            loginSection.classList.add('hidden');
+            showGetStartedModal();
+        }
+
+        // Update login UI based on user type
+        function updateLoginUI() {
+            const userTypeIcon = document.getElementById('userTypeIcon');
+            const loginTitle = document.getElementById('loginTitle');
+            const loginSubtitle = document.getElementById('loginSubtitle');
+            const userTypeBadge = document.getElementById('userTypeBadge');
+            const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+            const signupSubmitBtn = document.getElementById('signupSubmitBtn');
+            
+            if (selectedUserType === 'admin') {
+                // Admin UI
+                userTypeIcon.innerHTML = `
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center">
+                        <svg class="icon-lg text-purple-600" viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1M12,7C13.4,7 14.8,8.6 14.8,10V11H16V18H8V11H9.2V10C9.2,8.6 10.6,7 12,7M12,8.2C11.2,8.2 10.4,8.7 10.4,10V11H13.6V10C13.6,8.7 12.8,8.2 12,8.2Z"/>
+                        </svg>
+                    </div>
+                `;
+                loginTitle.textContent = 'Admin Portal Login';
+                loginSubtitle.textContent = 'Access the administrative dashboard';
+                userTypeBadge.innerHTML = `
+                    <span class="inline-block bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">
+                        Government Official Access
+                    </span>
+                `;
+                loginSubmitBtn.textContent = 'Access Admin Dashboard';
+                loginSubmitBtn.classList.add('admin');
+                signupSubmitBtn.textContent = 'Create Admin Account';
+                signupSubmitBtn.classList.add('admin');
+            } else {
+                // User UI
+                userTypeIcon.innerHTML = `
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center">
+                        <svg class="icon-lg text-blue-600" viewBox="0 0 24 24">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                        </svg>
+                    </div>
+                `;
+                loginTitle.textContent = 'Citizen Portal Login';
+                loginSubtitle.textContent = 'Sign in to your account or create a new one';
+                userTypeBadge.innerHTML = `
+                    <span class="inline-block bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">
+                        Community Member Access
+                    </span>
+                `;
+                loginSubmitBtn.textContent = 'Sign In';
+                loginSubmitBtn.classList.remove('admin');
+                signupSubmitBtn.textContent = 'Create Account';
+                signupSubmitBtn.classList.remove('admin');
+            }
+        }
+
+        // Switch between login and signup tabs
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            } else {
+                signupTab.classList.add('active');
+                loginTab.classList.remove('active');
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+        }
+
+        // Handle login form submission
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simulate login process
+            if (email && password) {
+                // Store user session
+                localStorage.setItem('userType', selectedUserType);
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                
+                // Redirect based on user type
+                if (selectedUserType === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'users.html';
+                }
+            }
+        }
+
+        // Handle signup form submission
+        function handleSignup(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const phone = document.getElementById('signupPhone').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            // Basic validation
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            if (name && email && phone && password) {
+                // Store user session
+                localStorage.setItem('userType', selectedUserType);
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('userEmail', email);
+                localStorage.setItem('userName', name);
+                
+                // Redirect based on user type
+                if (selectedUserType === 'admin') {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'users.html';
+                }
+            }
+        }
+
+        // Check if user came from a specific URL parameter
+        function checkUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const userType = urlParams.get('type');
+            
+            if (userType === 'admin' || userType === 'user') {
+                selectedUserType = userType;
+                showLoginSection();
+                updateLoginUI();
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeEventListeners();
+            checkUrlParams();
+        });
+    </script>
+</body>
+</html>

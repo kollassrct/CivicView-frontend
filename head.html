@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVICVIEW - Crowdsourced Civic Issue Reporting</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Reusable Header Component -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo and Brand -->
+                <a href="index.html" class="brand" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <span>CV</span>
+                    </div>
+                    <span class="brand-name">CIVICVIEW</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link">About us</a>
+                    <a href="contactus.html" class="nav-link">Contact us</a>
+                    <a href="getstarted.html" class="nav-link">Get Started</a>
+                    <a href="login.html" class="nav-link" style="color: #8B5CF6;">Admin Portal</a>
+                    <button class="btn-primary" onclick="window.location.href='report.html'">Report Now</button>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuToggle" class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="mobile-nav">
+                <div class="mobile-nav-content">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link">About us</a>
+                    <a href="contactus.html" class="nav-link">Contact us</a>
+                    <a href="getstarted.html" class="nav-link">Get Started</a>
+                    <a href="login.html" class="nav-link" style="color: #8B5CF6;">Admin Portal</a>
+                    <button class="btn-primary mobile-btn" onclick="window.location.href='report.html'">Report Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Footer Component -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="brand">
+                        <div class="logo">
+                            <span>CV</span>
+                        </div>
+                        <span class="brand-name">CIVICVIEW</span>
+                    </div>
+                    <p class="footer-description">
+                        Empowering communities through technology. Building bridges between citizens and local government for a better tomorrow.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="getstarted.html">How it Works</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="report.html">Report Issues</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="report.html">Report Issues</a></li>
+                        <li><a href="report.html">Track Progress</a></li>
+                        <li><a href="users.html">User Portal</a></li>
+                        <li><a href="admin.html">Government Portal</a></li>
+                        <li><a href="login.html">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@civicview.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Innovation Drive<br>Tech City, TC 12345</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 CIVICVIEW. All rights reserved.</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                        <a href="#">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript for mobile menu toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+
+            if (mobileMenuToggle && mobileMenu) {
+                mobileMenuToggle.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('active');
+                });
+
+                // Close mobile menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    const isClickInsideNav = mobileMenu.contains(event.target) || mobileMenuToggle.contains(event.target);
+                    
+                    if (!isClickInsideNav && mobileMenu.classList.contains('active')) {
+                        mobileMenu.classList.remove('active');
+                    }
+                });
+            }
+        });
+
+        // Navigation highlighting
+        function setActiveNavLink() {
+            const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            navLinks.forEach(link => {
+                const href = link.getAttribute('href');
+                if (href === currentPage || (currentPage === '' && href === 'index.html')) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+        }
+
+        // Set active navigation on page load
+        document.addEventListener('DOMContentLoaded', setActiveNavLink);
+    </script>
+</body>
+</html>

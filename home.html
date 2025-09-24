@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIVICVIEW - Civic Issue Reporting Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        /* Custom styles */
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .complaint-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .complaint-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        .issue-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .issue-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .issue-image {
+            transition: transform 0.3s ease;
+        }
+        .issue-card:hover .issue-image {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-white">
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center mr-3">
+                        <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">CIVICVIEW</h1>
+                </div>
+
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="text-blue-600 font-medium">Home</a>
+                    <a href="aboutus.html" class="text-gray-600 hover:text-blue-600 transition-colors">About</a>
+                    <a href="contactus.html" class="text-gray-600 hover:text-blue-600 transition-colors">Contact</a>
+                    <a href="getstarted.html" class="text-gray-600 hover:text-blue-600 transition-colors">Get Started</a>
+                </nav>
+
+                <!-- User Options Button -->
+                <button onclick="showGetStarted()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors">
+                    User Options
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative gradient-bg hero-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Hero Content -->
+                <div class="text-white">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6">
+                        Report. Track. Resolve.
+                    </h1>
+                    <p class="text-xl mb-8 text-blue-100">
+                        CIVICVIEW is a crowdsourced civic issue reporting platform that bridges the gap between citizens and municipal governments for better civic engagement and accountability.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="window.location.href='getstarted.html'" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                            Get Started
+                        </button>
+                        <button onclick="window.location.href='aboutus.html'" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                            Learn More
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Hero Image -->
+                <div class="flex justify-center">
+                    <div class="bg-white p-8 rounded-2xl shadow-2xl max-w-md w-full">
+                        <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxjaXZpYyUyMHN5c3RlbSUyMGRpYWdyYW0lMjBnb3Zlcm5tZW50fGVufDF8fHx8MTc1ODU5MTUwMHww&ixlib=rb-4.1.0&q=80&w=1080" 
+                             alt="Civic System Diagram" 
+                             class="w-full h-auto rounded-lg mb-4">
+                        <h3 class="text-gray-900 font-semibold mb-2">How CIVICVIEW Works</h3>
+                        <p class="text-gray-600 text-sm">Citizens report issues → Municipal departments receive notifications → Issues are tracked and resolved efficiently</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complaint Types Section -->
+    <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">What Can You Report?</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    From infrastructure issues to environmental concerns, help make your community better by reporting various types of civic problems.
+                </p>
+            </div>
+
+            <!-- Horizontal Scrolling Container -->
+            <div class="overflow-x-auto">
+                <div class="flex space-x-6 pb-4" style="width: max-content;">
+                    <!-- Pothole Card -->
+                    <div class="complaint-card bg-white rounded-xl shadow-lg p-6 w-80 flex-shrink-0">
+                        <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-lucide="construction" class="w-8 h-8 text-orange-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 text-center mb-3">Road Issues</h3>
+                        <p class="text-gray-600 text-center mb-4">Report potholes, damaged roads, missing signs, and traffic-related problems</p>
+                        <ul class="text-sm text-gray-500 space-y-1">
+                            <li>• Potholes and road damage</li>
+                            <li>• Missing or damaged signs</li>
+                            <li>• Traffic light malfunctions</li>
+                            <li>• Road surface issues</li>
+                        </ul>
+                    </div>
+
+                    <!-- Lighting Card -->
+                    <div class="complaint-card bg-white rounded-xl shadow-lg p-6 w-80 flex-shrink-0">
+                        <div class="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-lucide="lightbulb" class="w-8 h-8 text-yellow-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 text-center mb-3">Street Lighting</h3>
+                        <p class="text-gray-600 text-center mb-4">Report broken streetlights, dark areas, and electrical issues</p>
+                        <ul class="text-sm text-gray-500 space-y-1">
+                            <li>• Broken streetlights</li>
+                            <li>• Dark public areas</li>
+                            <li>• Electrical hazards</li>
+                            <li>• Flickering lights</li>
+                        </ul>
+                    </div>
+
+                    <!-- Sanitation Card -->
+                    <div class="complaint-card bg-white rounded-xl shadow-lg p-6 w-80 flex-shrink-0">
+                        <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-lucide="trash-2" class="w-8 h-8 text-green-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 text-center mb-3">Sanitation</h3>
+                        <p class="text-gray-600 text-center mb-4">Report overflowing bins, illegal dumping, and cleanliness issues</p>
+                        <ul class="text-sm text-gray-500 space-y-1">
+                            <li>• Overflowing trash bins</li>
+                            <li>• Illegal dumping</li>
+                            <li>• Public area cleanliness</li>
+                            <li>• Recycling issues</li>
+                        </ul>
+                    </div>
+
+                    <!-- Water Issues Card -->
+                    <div class="complaint-card bg-white rounded-xl shadow-lg p-6 w-80 flex-shrink-0">
+                        <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-lucide="droplets" class="w-8 h-8 text-blue-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 text-center mb-3">Water & Drainage</h3>
+                        <p class="text-gray-600 text-center mb-4">Report water leaks, drainage problems, and pipe issues</p>
+                        <ul class="text-sm text-gray-500 space-y-1">
+                            <li>• Water leaks</li>
+                            <li>• Blocked drains</li>
+                            <li>• Pipe damage</li>
+                            <li>• Flooding issues</li>
+                        </ul>
+                    </div>
+
+                    <!-- Parks & Recreation Card -->
+                    <div class="complaint-card bg-white rounded-xl shadow-lg p-6 w-80 flex-shrink-0">
+                        <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-lucide="trees" class="w-8 h-8 text-emerald-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 text-center mb-3">Parks & Recreation</h3>
+                        <p class="text-gray-600 text-center mb-4">Report park maintenance, playground issues, and green space problems</p>
+                        <ul class="text-sm text-gray-500 space-y-1">
+                            <li>• Damaged playground equipment</li>
+                            <li>• Park maintenance needs</li>
+                            <li>• Tree and landscaping issues</li>
+                            <li>• Sports facility problems</li>
+                        </ul>
+                    </div>
+
+                    <!-- Public Safety Card -->
+                    <div class="complaint-card bg-white rounded-xl shadow-lg p-6 w-80 flex-shrink-0">
+                        <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mb-4 mx-auto">
+                            <i data-lucide="shield-alert" class="w-8 h-8 text-red-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-900 text-center mb-3">Public Safety</h3>
+                        <p class="text-gray-600 text-center mb-4">Report safety hazards, damaged infrastructure, and security concerns</p>
+                        <ul class="text-sm text-gray-500 space-y-1">
+                            <li>• Safety hazards</li>
+                            <li>• Damaged sidewalks</li>
+                            <li>• Broken fences/barriers</li>
+                            <li>• Security lighting issues</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Issues Section -->
+    <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="text-3xl font-bold text-gray-900">Recent Issues</h2>
+                    <p class="mt-2 text-gray-600">See what's happening in your community</p>
+                </div>
+                <button class="border border-blue-600 text-blue-600 px-6 py-2 rounded-lg hover:bg-blue-50 transition-colors">
+                    View All
+                </button>
+            </div>
+
+            <!-- Issues Grid -->
+            <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Issue 1: Pothole -->
+                <div class="issue-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <!-- Issue Image -->
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1641822558386-345b80dee126?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwb3Rob2xlJTIwc3RyZWV0JTIwZGFtYWdlfGVufDF8fHx8MTc1ODYxNzcwOXww&ixlib=rb-4.1.0&q=80&w=1080" 
+                             alt="Large pothole on Main Street" 
+                             class="issue-image w-full h-full object-cover">
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-xs font-medium">In Progress</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent h-20"></div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <h3 class="font-semibold text-white text-lg leading-tight">Large pothole on Main Street</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- Description -->
+                        <p class="text-sm text-gray-600 mb-4">Deep pothole causing vehicle damage near the intersection with Oak Avenue</p>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-slate-100 text-slate-700 px-2 py-1 rounded-full text-xs border">pothole</span>
+                            <span class="bg-orange-100 text-orange-700 px-2 py-1 rounded-full text-xs border">high priority</span>
+                        </div>
+
+                        <!-- Location and Date -->
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span>123 Main Street, Downtown</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                                <span>1/15/2024</span>
+                            </div>
+                        </div>
+
+                        <!-- Reporter and Assignment -->
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i data-lucide="user" class="w-4 h-4 mr-2"></i>
+                                <span>Reported by John Doe</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <span class="w-1 h-1 bg-gray-400 rounded-full mr-3 ml-2"></span>
+                                <i data-lucide="users" class="w-4 h-4 mr-2"></i>
+                                <span>Assigned to Public Works Dept</span>
+                            </div>
+                        </div>
+
+                        <!-- Metric and Action -->
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <div class="flex items-center">
+                                <span class="text-2xl font-bold text-blue-600">12</span>
+                                <span class="text-sm text-gray-500 ml-1">days in progress</span>
+                            </div>
+                            <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-sm hover:bg-blue-50 transition-colors">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issue 2: Streetlight -->
+                <div class="issue-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <!-- Issue Image -->
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1685992830281-2eef1f9bd3e8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxicm9rZW4lMjBzdHJlZXRsaWdodCUyMG5pZ2h0fGVufDF8fHx8MTc1ODU5MTUwMHww&ixlib=rb-4.1.0&q=80&w=1080" 
+                             alt="Broken streetlight on Park Avenue" 
+                             class="issue-image w-full h-full object-cover">
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full text-xs font-medium">Acknowledged</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent h-20"></div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <h3 class="font-semibold text-white text-lg leading-tight">Broken streetlight on Park Avenue</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- Description -->
+                        <p class="text-sm text-gray-600 mb-4">Streetlight has been out for 3 days, creating safety concerns for pedestrians</p>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-amber-100 text-amber-700 px-2 py-1 rounded-full text-xs border">lighting</span>
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs border">medium priority</span>
+                        </div>
+
+                        <!-- Location and Date -->
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span>456 Park Avenue, Midtown</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                                <span>1/16/2024</span>
+                            </div>
+                        </div>
+
+                        <!-- Reporter and Assignment -->
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i data-lucide="user" class="w-4 h-4 mr-2"></i>
+                                <span>Reported by Jane Smith</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <span class="w-1 h-1 bg-gray-400 rounded-full mr-3 ml-2"></span>
+                                <i data-lucide="users" class="w-4 h-4 mr-2"></i>
+                                <span>Assigned to Electrical Dept</span>
+                            </div>
+                        </div>
+
+                        <!-- Metric and Action -->
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <div class="flex items-center">
+                                <span class="text-2xl font-bold text-blue-600">8</span>
+                                <span class="text-sm text-gray-500 ml-1">days acknowledged</span>
+                            </div>
+                            <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-sm hover:bg-blue-50 transition-colors">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issue 3: Trash Bin -->
+                <div class="issue-card bg-white rounded-lg overflow-hidden shadow-lg">
+                    <!-- Issue Image -->
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1648818170819-0dd78af84faa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxvdmVyZmxvd2luZyUyMGdhcmJhZ2UlMjBiaW4lMjB0cmFzaHxlbnwxfHx8fDE3NTg2MjE5Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080" 
+                             alt="Overflowing trash bin at bus stop" 
+                             class="issue-image w-full h-full object-cover">
+                        <div class="absolute top-3 right-3">
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded-full text-xs font-medium">Reported</span>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/60 to-transparent h-20"></div>
+                        <div class="absolute bottom-3 left-3 right-3">
+                            <h3 class="font-semibold text-white text-lg leading-tight">Overflowing trash bin at bus stop</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6">
+                        <!-- Description -->
+                        <p class="text-sm text-gray-600 mb-4">Trash bin has been overflowing for days, attracting pests and creating unsanitary conditions</p>
+
+                        <!-- Tags -->
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-emerald-100 text-emerald-700 px-2 py-1 rounded-full text-xs border">sanitation</span>
+                            <span class="bg-yellow-100 text-yellow-700 px-2 py-1 rounded-full text-xs border">medium priority</span>
+                        </div>
+
+                        <!-- Location and Date -->
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i>
+                                <span>789 Broadway, Times Square</span>
+                            </div>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i data-lucide="calendar" class="w-4 h-4 mr-2"></i>
+                                <span>1/17/2024</span>
+                            </div>
+                        </div>
+
+                        <!-- Reporter and Assignment -->
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i data-lucide="user" class="w-4 h-4 mr-2"></i>
+                                <span>Reported by Mike Johnson</span>
+                            </div>
+                        </div>
+
+                        <!-- Metric and Action -->
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+                            <div class="flex items-center">
+                                <span class="text-2xl font-bold text-blue-600">15</span>
+                                <span class="text-sm text-gray-500 ml-1">reports</span>
+                            </div>
+                            <button class="border border-blue-600 text-blue-600 px-4 py-1 rounded text-sm hover:bg-blue-50 transition-colors">
+                                View Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action -->
+            <div class="mt-12 text-center">
+                <div class="inline-flex items-center gap-4 p-6 bg-white rounded-lg shadow-sm border">
+                    <div class="flex-1 text-left">
+                        <h3 class="font-semibold text-gray-900">See an issue in your area?</h3>
+                        <p class="text-sm text-gray-600">Help your community by reporting civic issues</p>
+                    </div>
+                    <button onclick="window.location.href='report.html'" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+                        Report an Issue
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Brand Section -->
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-green-500 rounded-lg flex items-center justify-center">
+                            <i data-lucide="shield-check" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">CIVICVIEW</span>
+                    </div>
+                    <p class="text-gray-400 leading-relaxed">
+                        Empowering communities through technology. Building bridges between citizens and local government for a better tomorrow.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors">Home</a></li>
+                        <li><a href="aboutus.html" class="text-gray-400 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="getstarted.html" class="text-gray-400 hover:text-white transition-colors">How it Works</a></li>
+                        <li><a href="contactus.html" class="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition-colors">Admin Login</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="font-semibold mb-4">Services</h3>
+                    <ul class="space-y-3">
+                        <li><a href="report.html" class="text-gray-400 hover:text-white transition-colors">Report Issues</a></li>
+                        <li><a href="report.html" class="text-gray-400 hover:text-white transition-colors">Track Progress</a></li>
+                        <li><a href="users.html" class="text-gray-400 hover:text-white transition-colors">User Portal</a></li>
+                        <li><a href="admin.html" class="text-gray-400 hover:text-white transition-colors">Government Portal</a></li>
+                        <li><a href="login.html" class="text-gray-400 hover:text-white transition-colors">Admin Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="font-semibold mb-4">Contact Us</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="mail" class="w-5 h-5 text-gray-400"></i>
+                            <span class="text-gray-400">support@civicsion.gov</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-gray-400"></i>
+                            <span class="text-gray-400">+1 (555) 123-4567</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gray-400"></i>
+                            <span class="text-gray-400">123 Civic Street, Democracy City, DC 20001</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div class="mt-6">
+                        <h4 class="font-medium mb-2">Stay Updated</h4>
+                        <div class="flex">
+                            <input 
+                                type="email" 
+                                placeholder="Enter your email" 
+                                class="flex-1 px-3 py-2 bg-gray-800 border border-gray-700 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-white placeholder-gray-400"
+                            />
+                            <button class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded-r-lg transition-colors">
+                                Subscribe
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">
+                    © 2024 CIVICSION. All rights reserved.
+                </p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">
+                        Privacy Policy
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">
+                        Terms of Service
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition-colors">
+                        Cookie Policy
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Get Started Modal -->
+    <div id="getStartedModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-lg max-w-md w-full p-8 relative">
+            <button onclick="hideGetStarted()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-700">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            
+            <div class="text-center mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">Choose Your Portal</h2>
+                <p class="text-gray-600">Select how you'd like to access CIVICSION</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Citizen Portal -->
+                <button onclick="window.location.href='getstarted.html?type=citizen'" class="w-full p-6 border-2 border-blue-200 rounded-lg hover:border-blue-400 hover:bg-blue-50 transition-all text-left">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                            <i data-lucide="user" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Citizen Portal</h3>
+                            <p class="text-sm text-gray-600">Report issues and track their resolution</p>
+                        </div>
+                    </div>
+                </button>
+
+                <!-- Admin Portal -->
+                <button onclick="window.location.href='getstarted.html?type=admin'" class="w-full p-6 border-2 border-purple-200 rounded-lg hover:border-purple-400 hover:bg-purple-50 transition-all text-left">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                            <i data-lucide="shield" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Admin Portal</h3>
+                            <p class="text-sm text-gray-600">Manage and resolve civic issues</p>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Modal functions
+        function showGetStarted() {
+            document.getElementById('getStartedModal').classList.remove('hidden');
+        }
+
+        function hideGetStarted() {
+            document.getElementById('getStartedModal').classList.add('hidden');
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('getStartedModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                hideGetStarted();
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

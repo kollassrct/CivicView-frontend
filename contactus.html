@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CIVICVIEW</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo and Brand -->
+                <a href="index.html" class="brand" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <span>CV</span>
+                    </div>
+                    <span class="brand-name">CIVICVIEW</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link">About us</a>
+                    <a href="contactus.html" class="nav-link active">Contact us</a>
+                    <a href="getstarted.html" class="nav-link">Get Started</a>
+                    <a href="login.html" class="nav-link" style="color: #8B5CF6;">Admin Portal</a>
+                    <button class="btn-primary" onclick="window.location.href='report.html'">Report Now</button>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuToggle" class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="mobile-nav">
+                <div class="mobile-nav-content">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link">About us</a>
+                    <a href="contactus.html" class="nav-link active">Contact us</a>
+                    <a href="getstarted.html" class="nav-link">Get Started</a>
+                    <a href="login.html" class="nav-link" style="color: #8B5CF6;">Admin Portal</a>
+                    <button class="btn-primary mobile-btn" onclick="window.location.href='report.html'">Report Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Contact Hero Section -->
+        <section class="contact-hero">
+            <div class="hero-container">
+                <div class="contact-hero-content">
+                    <h1>Get in Touch</h1>
+                    <p>We're here to help you make your community better. Reach out to us for support, partnerships, or general inquiries.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Information -->
+        <section class="contact-info-section">
+            <div class="complaint-container">
+                <div class="contact-info-grid">
+                    <div class="contact-card">
+                        <div class="contact-card-icon blue">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>Customer Support</h3>
+                        <p>Need help with reporting an issue or using our platform?</p>
+                        <div class="contact-details">
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                            <p><i class="fas fa-envelope"></i> support@civicsion.gov</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 8AM-8PM EST</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon green">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>Partnerships</h3>
+                        <p>Interested in bringing CIVIVSION to your community?</p>
+                        <div class="contact-details">
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4568</p>
+                            <p><i class="fas fa-envelope"></i> partnerships@civicsion.gov</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-icon purple">
+                            <i class="fas fa-newspaper"></i>
+                        </div>
+                        <h3>Media & Press</h3>
+                        <p>Press inquiries and media requests welcome.</p>
+                        <div class="contact-details">
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4569</p>
+                            <p><i class="fas fa-envelope"></i> press@civicsion.gov</p>
+                            <p><i class="fas fa-clock"></i> Mon-Fri: 9AM-5PM EST</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form Section -->
+        <section class="contact-form-section">
+            <div class="complaint-container">
+                <div class="contact-form-grid">
+                    <div class="form-content">
+                        <h2>Send us a Message</h2>
+                        <p>Have a question or feedback? Fill out the form below and we'll get back to you as soon as possible.</p>
+                        
+                        <form class="contact-form" id="contactForm">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="organization">Organization/City</label>
+                                <input type="text" id="organization" name="organization">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject *</label>
+                                <select id="subject" name="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="support">Technical Support</option>
+                                    <option value="partnership">Partnership Inquiry</option>
+                                    <option value="demo">Request a Demo</option>
+                                    <option value="feedback">Feedback</option>
+                                    <option value="press">Press Inquiry</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message *</label>
+                                <textarea id="message" name="message" rows="5" required placeholder="Tell us how we can help you..."></textarea>
+                            </div>
+                            
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="newsletter" name="newsletter">
+                                    <span class="checkmark"></span>
+                                    Subscribe to our newsletter for updates and civic engagement tips
+                                </label>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary large submit-btn">
+                                Send Message
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div class="form-sidebar">
+                        <div class="sidebar-card">
+                            <h3>Quick Help</h3>
+                            <div class="help-links">
+                                <a href="#" class="help-link">
+                                    <i class="fas fa-question-circle"></i>
+                                    <span>FAQ</span>
+                                </a>
+                                <a href="#" class="help-link">
+                                    <i class="fas fa-book"></i>
+                                    <span>User Guide</span>
+                                </a>
+                                <a href="#" class="help-link">
+                                    <i class="fas fa-video"></i>
+                                    <span>Video Tutorials</span>
+                                </a>
+                                <a href="#" class="help-link">
+                                    <i class="fas fa-comments"></i>
+                                    <span>Community Forum</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h3>Office Hours</h3>
+                            <div class="office-hours">
+                                <div class="hours-item">
+                                    <span class="day">Monday - Friday</span>
+                                    <span class="time">8:00 AM - 8:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span class="day">Saturday</span>
+                                    <span class="time">10:00 AM - 4:00 PM</span>
+                                </div>
+                                <div class="hours-item">
+                                    <span class="day">Sunday</span>
+                                    <span class="time">Closed</span>
+                                </div>
+                            </div>
+                            <p class="timezone">All times in Eastern Standard Time (EST)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Office Locations -->
+        <section class="locations-section">
+            <div class="complaint-container">
+                <div class="section-header">
+                    <h2>Our Locations</h2>
+                    <p>Visit us at one of our offices or reach out to our regional teams</p>
+                </div>
+
+                <div class="locations-grid">
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>Headquarters</h3>
+                            <span class="location-badge primary">Main Office</span>
+                        </div>
+                        <div class="location-address">
+                            <p><i class="fas fa-map-marker-alt"></i> 123 Civic Street, Democracy City, DC 20001</p>
+                            <p><i class="fas fa-phone"></i> +1 (555) 123-4567</p>
+                            <p><i class="fas fa-envelope"></i> headquarters@civivsion.com</p>
+                        </div>
+                        <div class="location-map">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map"></i>
+                                <span>View on Map</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>West Coast Office</h3>
+                            <span class="location-badge secondary">Regional</span>
+                        </div>
+                        <div class="location-address">
+                            <p><i class="fas fa-map-marker-alt"></i> 456 Innovation Ave, San Francisco, CA 94107</p>
+                            <p><i class="fas fa-phone"></i> +1 (555) 987-6543</p>
+                            <p><i class="fas fa-envelope"></i> westcoast@civivsion.com</p>
+                        </div>
+                        <div class="location-map">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map"></i>
+                                <span>View on Map</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="location-card">
+                        <div class="location-header">
+                            <h3>Midwest Office</h3>
+                            <span class="location-badge secondary">Regional</span>
+                        </div>
+                        <div class="location-address">
+                            <p><i class="fas fa-map-marker-alt"></i> 789 Community Blvd, Chicago, IL 60601</p>
+                            <p><i class="fas fa-phone"></i> +1 (555) 456-7890</p>
+                            <p><i class="fas fa-envelope"></i> midwest@civivsion.com</p>
+                        </div>
+                        <div class="location-map">
+                            <div class="map-placeholder">
+                                <i class="fas fa-map"></i>
+                                <span>View on Map</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="complaint-container">
+                <div class="section-header">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find quick answers to common questions about CIVIVSION</p>
+                </div>
+
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How do I report an issue in my community?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Simply click the "Report Now" button, take a photo of the issue, add a description, and submit. Our system will automatically detect your location and route the report to the appropriate department.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Is CIVIVSION available in my city?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We're constantly expanding to new cities. Contact our partnerships team to discuss bringing CIVIVSION to your community or check our website for a current list of supported areas.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>How long does it take for issues to be resolved?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Resolution times vary by issue type and city resources. Our platform helps reduce average resolution times by 65% through efficient routing and tracking. You'll receive updates throughout the process.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <h3>Can I track the status of my reported issues?</h3>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes! Create an account to track all your submitted reports, receive notifications when status updates occur, and view resolution details once issues are addressed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="brand">
+                        <div class="logo">
+                            <span>CV</span>
+                        </div>
+                        <span class="brand-name">CIVICSION</span>
+                    </div>
+                    <p class="footer-description">
+                        Empowering communities through technology. Building bridges between citizens and local government for a better tomorrow.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul>
+                        <li><a href="#">Report Issues</a></li>
+                        <li><a href="#">Track Progress</a></li>
+                        <li><a href="#">Community Forum</a></li>
+                        <li><a href="#">Government Portal</a></li>
+                        <li><a href="#">Analytics Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@civicsion.gov</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>123 Civic Street, Democracy City, DC 20001</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div class="newsletter">
+                        <h4>Stay Updated</h4>
+                        <div class="newsletter-form">
+                            <input type="email" placeholder="Enter your email" />
+                            <button>Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 CIVICSION. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Contact form functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    // Get form data
+                    const formData = new FormData(contactForm);
+                    const data = Object.fromEntries(formData);
+                    
+                    // Show success message
+                    alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Log form data for demo purposes
+                    console.log('Contact form submitted:', data);
+                });
+            }
+            
+            // FAQ accordion functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', function() {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all FAQ items
+                    faqItems.forEach(faqItem => {
+                        faqItem.classList.remove('active');
+                    });
+                    
+                    // Open clicked item if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+            
+            // Map placeholder click handlers
+            const mapPlaceholders = document.querySelectorAll('.map-placeholder');
+            
+            mapPlaceholders.forEach(placeholder => {
+                placeholder.addEventListener('click', function() {
+                    alert('This would open the location in Google Maps');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

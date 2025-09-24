@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Issue - CIVICVIEW</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background-color: #f9fafb;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 672px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid #e5e7eb;
+            padding: 24px 0;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background-color 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .header-content h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 8px;
+        }
+
+        .header-content p {
+            color: #6b7280;
+        }
+
+        .category-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        .step-progress {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0;
+            margin: 32px 0;
+        }
+
+        .step-indicator {
+            display: flex;
+            align-items: center;
+        }
+
+        .step-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .step-circle.active,
+        .step-circle.completed {
+            background: #2563eb;
+            color: white;
+        }
+
+        .step-circle.inactive {
+            background: #e5e7eb;
+            color: #6b7280;
+        }
+
+        .step-line {
+            width: 80px;
+            height: 2px;
+            margin-left: 12px;
+        }
+
+        .step-line.completed {
+            background: #2563eb;
+        }
+
+        .step-line.inactive {
+            background: #e5e7eb;
+        }
+
+        .main-content {
+            padding: 32px 0;
+        }
+
+        .step-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .step-icon {
+            width: 64px;
+            height: 64px;
+            background: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .step-title {
+            font-size: 28px;
+            font-weight: 600;
+            color: #2563eb;
+            margin-bottom: 12px;
+        }
+
+        .step-subtitle {
+            color: #6b7280;
+            font-size: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: #111827;
+            margin-bottom: 12px;
+        }
+
+        .required {
+            color: #ef4444;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 16px;
+            background: #f9fafb;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #374151;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-field:focus {
+            background: white;
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+
+        .textarea-field {
+            width: 100%;
+            padding: 16px;
+            background: #f9fafb;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            color: #374151;
+            outline: none;
+            resize: none;
+            height: 128px;
+            font-family: inherit;
+        }
+
+        .textarea-field:focus {
+            background: white;
+            box-shadow: 0 0 0 2px #2563eb;
+        }
+
+        .category-grid,
+        .priority-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .category-option,
+        .priority-option {
+            width: 100%;
+            padding: 16px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            text-align: left;
+        }
+
+        .category-option:hover,
+        .priority-option:hover {
+            border-color: #d1d5db;
+            background: #f9fafb;
+        }
+
+        .category-option.selected,
+        .priority-option.selected {
+            border-color: #2563eb;
+            background: #eff6ff;
+        }
+
+        .category-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .priority-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .priority-info {
+            flex: 1;
+        }
+
+        .priority-label {
+            font-weight: 500;
+            color: #111827;
+            margin-bottom: 4px;
+        }
+
+        .priority-desc {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        .location-display {
+            padding: 16px;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .photo-upload-area {
+            border: 2px dashed #d1d5db;
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s;
+            position: relative;
+        }
+
+        .photo-upload-area:hover {
+            border-color: #9ca3af;
+        }
+
+        .photo-upload-input {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .photo-item {
+            position: relative;
+            aspect-ratio: 1;
+            background: #f3f4f6;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-remove {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 24px;
+            height: 24px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .photo-item:hover .photo-remove {
+            opacity: 1;
+        }
+
+        .summary-card {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .summary-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 16px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .summary-label {
+            color: #6b7280;
+        }
+
+        .summary-value {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .navigation-buttons {
+            margin-top: 48px;
+            padding-bottom: 32px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #374151;
+            border: 1px solid #e5e7eb;
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background: #f9fafb;
+        }
+
+        .btn:disabled {
+            background: #d1d5db;
+            color: #9ca3af;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .spinner {
+            width: 16px;
+            height: 16px;
+            border: 2px solid transparent;
+            border-top: 2px solid currentColor;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .icon {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .icon-sm {
+            width: 16px;
+            height: 16px;
+        }
+
+        .text-red-600 { color: #dc2626; }
+        .text-orange-600 { color: #ea580c; }
+        .text-blue-600 { color: #2563eb; }
+        .text-gray-600 { color: #4b5563; }
+
+        .bg-blue-50 { background-color: #eff6ff; }
+        .bg-yellow-50 { background-color: #fefce8; }
+        .bg-purple-50 { background-color: #faf5ff; }
+        .bg-red-50 { background-color: #fef2f2; }
+        .bg-cyan-50 { background-color: #ecfeff; }
+        .bg-gray-50 { background-color: #f9fafb; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <button class="back-btn" onclick="goBack()">
+                <svg class="icon icon-sm" viewBox="0 0 24 24">
+                    <path d="m12 19-7-7 7-7"/>
+                    <path d="M19 12H5"/>
+                </svg>
+                Back
+            </button>
+            
+            <div class="header-content">
+                <h1>Report an Issue</h1>
+                <p>Help improve your community</p>
+                <div id="categoryBadge" class="category-badge hidden">
+                    <span>📋</span>
+                    <span id="categoryLabel"></span>
+                </div>
+            </div>
+
+            <div class="step-progress">
+                <div class="step-indicator">
+                    <div class="step-circle active" id="step1">1</div>
+                    <div class="step-line inactive" id="line1"></div>
+                </div>
+                <div class="step-indicator">
+                    <div class="step-circle inactive" id="step2">2</div>
+                    <div class="step-line inactive" id="line2"></div>
+                </div>
+                <div class="step-indicator">
+                    <div class="step-circle inactive" id="step3">3</div>
+                    <div class="step-line inactive" id="line3"></div>
+                </div>
+                <div class="step-indicator">
+                    <div class="step-circle inactive" id="step4">4</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="container">
+            <!-- Step 1: What's the issue? -->
+            <div id="stepContent1" class="step-content">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <svg class="icon" style="color: white;" viewBox="0 0 24 24">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                            <path d="M12 9v4"/>
+                            <path d="m12 17 .01 0"/>
+                        </svg>
+                    </div>
+                    <h2 class="step-title">What's the issue?</h2>
+                    <p class="step-subtitle">Tell us what you've noticed in your community</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Issue Title <span class="required">*</span>
+                    </label>
+                    <input type="text" class="input-field" id="issueTitle" placeholder="e.g., Large pothole on Main Street">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        Category <span class="required">*</span>
+                    </label>
+                    <div class="category-grid">
+                        <button class="category-option" data-category="roads">
+                            <div class="category-icon bg-blue-50">🛣️</div>
+                            <span>Potholes & Road Issues</span>
+                        </button>
+                        <button class="category-option" data-category="lighting">
+                            <div class="category-icon bg-yellow-50">💡</div>
+                            <span>Street Lighting</span>
+                        </button>
+                        <button class="category-option" data-category="sanitation">
+                            <div class="category-icon bg-purple-50">🗑️</div>
+                            <span>Sanitation & Waste</span>
+                        </button>
+                        <button class="category-option" data-category="safety">
+                            <div class="category-icon bg-red-50">🚨</div>
+                            <span>Public Safety</span>
+                        </button>
+                        <button class="category-option" data-category="water">
+                            <div class="category-icon bg-cyan-50">💧</div>
+                            <span>Water & Drainage</span>
+                        </button>
+                        <button class="category-option" data-category="other">
+                            <div class="category-icon bg-gray-50">📋</div>
+                            <span>Other Issues</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Priority Level -->
+            <div id="stepContent2" class="step-content hidden">
+                <div class="form-group">
+                    <label class="form-label">Priority Level</label>
+                    <div class="priority-grid">
+                        <button class="priority-option" data-priority="low">
+                            <div class="priority-icon text-gray-600">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <polyline points="12,6 12,12 16,14"/>
+                                </svg>
+                            </div>
+                            <div class="priority-info">
+                                <div class="priority-label">Low Priority</div>
+                                <div class="priority-desc">Can wait for regular maintenance</div>
+                            </div>
+                        </button>
+                        <button class="priority-option" data-priority="medium">
+                            <div class="priority-icon text-blue-600">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </div>
+                            <div class="priority-info">
+                                <div class="priority-label">Medium Priority</div>
+                                <div class="priority-desc">Should be addressed soon</div>
+                            </div>
+                        </button>
+                        <button class="priority-option" data-priority="high">
+                            <div class="priority-icon text-orange-600">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="m22 21-3-3"/>
+                                </svg>
+                            </div>
+                            <div class="priority-info">
+                                <div class="priority-label">High Priority</div>
+                                <div class="priority-desc">Important for community</div>
+                            </div>
+                        </button>
+                        <button class="priority-option" data-priority="urgent">
+                            <div class="priority-icon text-red-600">
+                                <svg class="icon" viewBox="0 0 24 24">
+                                    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                                    <path d="M12 9v4"/>
+                                    <path d="m12 17 .01 0"/>
+                                </svg>
+                            </div>
+                            <div class="priority-info">
+                                <div class="priority-label">Urgent</div>
+                                <div class="priority-desc">Safety concern - immediate attention</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Location & Photos -->
+            <div id="stepContent3" class="step-content hidden">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <svg class="icon" style="color: white;" viewBox="0 0 24 24">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                    </div>
+                    <h2 class="step-title">Location & Photos</h2>
+                    <p class="step-subtitle">Help us locate and understand the issue better</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Current Location</label>
+                    <div class="location-display">
+                        <svg class="icon" style="color: #2563eb;" viewBox="0 0 24 24">
+                            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span id="locationText">Auto-detecting your location...</span>
+                        <div id="locationSpinner" class="spinner"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Add Photos (Optional) - <span id="photoCount">0</span>/3</label>
+                    
+                    <div id="photoUploadArea" class="photo-upload-area">
+                        <input type="file" class="photo-upload-input" id="photoInput" accept="image/*" multiple>
+                        <svg class="icon" style="color: #9ca3af; margin: 0 auto 12px;" viewBox="0 0 24 24">
+                            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+                            <circle cx="12" cy="13" r="3"/>
+                        </svg>
+                        <p style="color: #6b7280; margin-bottom: 8px;">Tap to add photos</p>
+                        <p style="color: #9ca3af; font-size: 14px;">Photos help us understand the issue better</p>
+                    </div>
+
+                    <div id="photoGrid" class="photo-grid hidden"></div>
+                </div>
+            </div>
+
+            <!-- Step 4: Description -->
+            <div id="stepContent4" class="step-content hidden">
+                <div class="step-header">
+                    <div class="step-icon">
+                        <svg class="icon" style="color: white;" viewBox="0 0 24 24">
+                            <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/>
+                            <path d="M12 9v4"/>
+                            <path d="m12 17 .01 0"/>
+                        </svg>
+                    </div>
+                    <h2 class="step-title">Additional Details</h2>
+                    <p class="step-subtitle">Any additional information that might help</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description (Optional)</label>
+                    <textarea class="textarea-field" id="description" placeholder="Provide any additional details about the issue..."></textarea>
+                </div>
+
+                <div class="summary-card">
+                    <h3 class="summary-title">Report Summary</h3>
+                    <div id="summaryContent"></div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="navigation-buttons">
+                <button id="backBtn" class="btn btn-secondary hidden" onclick="previousStep()">
+                    ← Back
+                </button>
+                <button id="continueBtn" class="btn btn-primary" onclick="nextStep()" disabled>
+                    <span id="continueText">Continue →</span>
+                    <div id="submitSpinner" class="spinner hidden"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global state
+        let currentStep = 1;
+        let selectedCategory = '';
+        let selectedPriority = '';
+        let photos = [];
+        let isSubmitting = false;
+
+        // Categories mapping
+        const categories = {
+            roads: { icon: '🛣️', label: 'Potholes & Road Issues' },
+            lighting: { icon: '💡', label: 'Street Lighting' },
+            sanitation: { icon: '🗑️', label: 'Sanitation & Waste' },
+            safety: { icon: '🚨', label: 'Public Safety' },
+            water: { icon: '💧', label: 'Water & Drainage' },
+            other: { icon: '📋', label: 'Other Issues' }
+        };
+
+        const priorities = {
+            low: 'Low Priority',
+            medium: 'Medium Priority',
+            high: 'High Priority',
+            urgent: 'Urgent'
+        };
+
+        // Initialize the page
+        function init() {
+            // Simulate location detection
+            setTimeout(() => {
+                document.getElementById('locationText').textContent = 'Main Street, Your City';
+                document.getElementById('locationSpinner').style.display = 'none';
+            }, 2000);
+
+            // Set up event listeners
+            setupEventListeners();
+            updateUI();
+        }
+
+        function setupEventListeners() {
+            // Category selection
+            document.querySelectorAll('.category-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const category = this.dataset.category;
+                    selectCategory(category);
+                });
+            });
+
+            // Priority selection
+            document.querySelectorAll('.priority-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const priority = this.dataset.priority;
+                    selectPriority(priority);
+                });
+            });
+
+            // Photo upload
+            document.getElementById('photoInput').addEventListener('change', handlePhotoUpload);
+
+            // Form inputs
+            document.getElementById('issueTitle').addEventListener('input', updateUI);
+            document.getElementById('description').addEventListener('input', updateUI);
+        }
+
+        function selectCategory(category) {
+            selectedCategory = category;
+            
+            // Update UI
+            document.querySelectorAll('.category-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('selected');
+            
+            // Auto-suggest title
+            const titleSuggestions = {
+                roads: 'Pothole on ',
+                lighting: 'Broken streetlight at ',
+                sanitation: 'Overflowing trash bin at ',
+                safety: 'Safety hazard at ',
+                water: 'Water issue at ',
+                other: 'Issue at '
+            };
+            
+            const titleInput = document.getElementById('issueTitle');
+            if (!titleInput.value || Object.values(titleSuggestions).some(suggestion => 
+                titleInput.value.startsWith(suggestion))) {
+                titleInput.value = titleSuggestions[category] || '';
+            }
+            
+            updateUI();
+        }
+
+        function selectPriority(priority) {
+            selectedPriority = priority;
+            
+            // Update UI
+            document.querySelectorAll('.priority-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`[data-priority="${priority}"]`).classList.add('selected');
+            
+            updateUI();
+        }
+
+        function handlePhotoUpload(event) {
+            const files = Array.from(event.target.files);
+            const maxPhotos = 3;
+            const availableSlots = maxPhotos - photos.length;
+            const newPhotos = files.slice(0, availableSlots);
+            
+            photos.push(...newPhotos);
+            renderPhotos();
+            updateUI();
+        }
+
+        function renderPhotos() {
+            const photoGrid = document.getElementById('photoGrid');
+            const photoUploadArea = document.getElementById('photoUploadArea');
+            const photoCount = document.getElementById('photoCount');
+            
+            photoCount.textContent = photos.length;
+            
+            if (photos.length > 0) {
+                photoGrid.classList.remove('hidden');
+                photoGrid.innerHTML = photos.map((photo, index) => `
+                    <div class="photo-item">
+                        <img src="${URL.createObjectURL(photo)}" alt="Upload ${index + 1}">
+                        <button class="photo-remove" onclick="removePhoto(${index})">×</button>
+                    </div>
+                `).join('');
+            } else {
+                photoGrid.classList.add('hidden');
+            }
+            
+            if (photos.length >= 3) {
+                photoUploadArea.style.display = 'none';
+            } else {
+                photoUploadArea.style.display = 'block';
+            }
+        }
+
+        function removePhoto(index) {
+            photos.splice(index, 1);
+            renderPhotos();
+            updateUI();
+        }
+
+        function updateStepProgress() {
+            for (let i = 1; i <= 4; i++) {
+                const stepCircle = document.getElementById(`step${i}`);
+                const stepLine = document.getElementById(`line${i}`);
+                
+                if (i < currentStep) {
+                    stepCircle.className = 'step-circle completed';
+                    if (stepLine) stepLine.className = 'step-line completed';
+                } else if (i === currentStep) {
+                    stepCircle.className = 'step-circle active';
+                    if (stepLine) stepLine.className = 'step-line inactive';
+                } else {
+                    stepCircle.className = 'step-circle inactive';
+                    if (stepLine) stepLine.className = 'step-line inactive';
+                }
+            }
+        }
+
+        function updateUI() {
+            // Update step progress
+            updateStepProgress();
+            
+            // Show/hide step content
+            for (let i = 1; i <= 4; i++) {
+                const stepContent = document.getElementById(`stepContent${i}`);
+                if (i === currentStep) {
+                    stepContent.classList.remove('hidden');
+                } else {
+                    stepContent.classList.add('hidden');
+                }
+            }
+            
+            // Update navigation buttons
+            const backBtn = document.getElementById('backBtn');
+            const continueBtn = document.getElementById('continueBtn');
+            const continueText = document.getElementById('continueText');
+            
+            if (currentStep > 1) {
+                backBtn.classList.remove('hidden');
+            } else {
+                backBtn.classList.add('hidden');
+            }
+            
+            // Check if continue button should be enabled
+            let canContinue = false;
+            
+            switch (currentStep) {
+                case 1:
+                    canContinue = document.getElementById('issueTitle').value.trim() && selectedCategory;
+                    break;
+                case 2:
+                    canContinue = selectedPriority;
+                    break;
+                case 3:
+                case 4:
+                    canContinue = true;
+                    break;
+            }
+            
+            continueBtn.disabled = !canContinue || isSubmitting;
+            
+            if (currentStep === 4) {
+                continueText.textContent = 'Submit Report';
+                updateSummary();
+            } else {
+                continueText.textContent = 'Continue →';
+            }
+        }
+
+        function updateSummary() {
+            const summaryContent = document.getElementById('summaryContent');
+            const issueTitle = document.getElementById('issueTitle').value;
+            const location = document.getElementById('locationText').textContent;
+            
+            summaryContent.innerHTML = `
+                <div class="summary-item">
+                    <span class="summary-label">Issue:</span>
+                    <span class="summary-value">${issueTitle}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Category:</span>
+                    <span class="summary-value">${categories[selectedCategory]?.label || 'Not selected'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Priority:</span>
+                    <span class="summary-value">${priorities[selectedPriority] || 'Not selected'}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Location:</span>
+                    <span class="summary-value">${location}</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-label">Photos:</span>
+                    <span class="summary-value">${photos.length} attached</span>
+                </div>
+            `;
+        }
+
+        function nextStep() {
+            if (currentStep < 4) {
+                currentStep++;
+                updateUI();
+            } else {
+                submitReport();
+            }
+        }
+
+        function previousStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+            }
+        }
+
+        function submitReport() {
+            isSubmitting = true;
+            
+            const continueText = document.getElementById('continueText');
+            const submitSpinner = document.getElementById('submitSpinner');
+            
+            continueText.textContent = 'Submitting...';
+            submitSpinner.classList.remove('hidden');
+            
+            // Simulate submission
+            setTimeout(() => {
+                const issueData = {
+                    title: document.getElementById('issueTitle').value.trim(),
+                    category: selectedCategory,
+                    priority: selectedPriority,
+                    photos: photos,
+                    description: document.getElementById('description').value.trim(),
+                    location: document.getElementById('locationText').textContent,
+                    timestamp: new Date().toISOString()
+                };
+                
+                // Save to localStorage (similar to the React app)
+                const existingReports = JSON.parse(localStorage.getItem('civicview_reports') || '[]');
+                const reportId = `CV-${new Date().getFullYear()}-${String(existingReports.length + 1).padStart(3, '0')}`;
+                
+                const newReport = {
+                    id: reportId,
+                    title: issueData.title,
+                    location: issueData.location,
+                    status: 'reported',
+                    priority: issueData.priority === 'urgent' ? 'critical' : issueData.priority,
+                    progress: 0,
+                    reportedDate: new Date().toISOString().split('T')[0],
+                    lastUpdate: new Date().toISOString().split('T')[0],
+                    updates: 1,
+                    category: issueData.category,
+                    reportedBy: 'Current User',
+                    description: issueData.description || issueData.title,
+                    coordinates: { lat: 40.7128, lng: -74.0060 },
+                    images: photos.map(photo => URL.createObjectURL(photo))
+                };
+                
+                const updatedReports = [newReport, ...existingReports];
+                localStorage.setItem('civicview_reports', JSON.stringify(updatedReports));
+                
+                // Redirect to thank you page or close window
+                alert(`Report submitted successfully! Your report ID is: ${reportId}`);
+                window.close();
+            }, 2000);
+        }
+
+        function goBack() {
+            if (window.opener) {
+                window.close();
+            } else {
+                window.history.back();
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

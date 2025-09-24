@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - CIVICVIEW</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Additional styles for enhanced About Us page */
+        .about-hero {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-hero p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 3xl;
+            margin: 0 auto 2rem;
+        }
+
+        .cta-buttons-hero {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .cta-buttons-hero .btn-primary {
+            background: white;
+            color: #2563eb;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .cta-buttons-hero .btn-outline {
+            border: 2px solid white;
+            color: white;
+            background: transparent;
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .cta-buttons-hero .btn-outline:hover {
+            background: white;
+            color: #2563eb;
+        }
+
+        .section-gray {
+            background: #f9fafb;
+            padding: 5rem 0;
+        }
+
+        .section-white {
+            background: white;
+            padding: 5rem 0;
+        }
+
+        .vision-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .what-we-do-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card-enhanced {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .feature-card-enhanced:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .feature-icon-enhanced {
+            width: 4rem;
+            height: 4rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+        }
+
+        .blue-bg { background: #dbeafe; color: #2563eb; }
+        .green-bg { background: #d1fae5; color: #059669; }
+        .purple-bg { background: #e9d5ff; color: #7c3aed; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat-large {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .impact-card {
+            background: #f0f9ff;
+            border-radius: 1rem;
+            padding: 2rem;
+        }
+
+        .impact-card.citizens { background: #dbeafe; }
+        .impact-card.governments { background: #d1fae5; }
+        .impact-card.communities { background: #e9d5ff; }
+
+        .impact-icon {
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .icon-blue { background: #2563eb; }
+        .icon-green { background: #059669; }
+        .icon-purple { background: #7c3aed; }
+
+        .trust-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cta-final {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .cta-final h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-final p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .vision-grid, .trust-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-hero h1 {
+                font-size: 2rem;
+            }
+
+            .cta-final h2 {
+                font-size: 2rem;
+            }
+
+            .cta-buttons-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="header-content">
+                <!-- Logo and Brand -->
+                <a href="index.html" class="brand" style="text-decoration: none; color: inherit;">
+                    <div class="logo">
+                        <span>CV</span>
+                    </div>
+                    <span class="brand-name">CIVICVIEW</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="desktop-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link active">About us</a>
+                    <a href="contactus.html" class="nav-link">Contact us</a>
+                    <a href="getstarted.html" class="nav-link">Get Started</a>
+                    <a href="login.html" class="nav-link" style="color: #8B5CF6;">Admin Portal</a>
+                    <button class="btn-primary" onclick="window.location.href='report.html'">Report Now</button>
+                </nav>
+
+                <!-- Mobile menu button -->
+                <div class="mobile-menu-btn">
+                    <button id="mobileMenuToggle" class="menu-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div id="mobileMenu" class="mobile-nav">
+                <div class="mobile-nav-content">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="aboutus.html" class="nav-link active">About us</a>
+                    <a href="contactus.html" class="nav-link">Contact us</a>
+                    <a href="getstarted.html" class="nav-link">Get Started</a>
+                    <a href="login.html" class="nav-link" style="color: #8B5CF6;">Admin Portal</a>
+                    <button class="btn-primary mobile-btn" onclick="window.location.href='report.html'">Report Now</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="about-hero">
+            <div class="hero-container">
+                <h1>About CIVICVIEW</h1>
+                <p>At CIVICVIEW, we believe that smarter cities are built through collaboration. Our mission is to empower communities by giving every citizen a voice and a direct path to improve the places they live.</p>
+                <div class="cta-buttons-hero">
+                    <a href="report.html" class="btn-primary">Start Reporting Issues</a>
+                    <a href="#impact" class="btn-outline">Explore Our Impact</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Section -->
+        <section class="section-gray">
+            <div class="complaint-container">
+                <div class="vision-grid">
+                    <div>
+                        <h2>Our Vision</h2>
+                        <p>Imagine a world where every issue—whether it's a pothole, a broken streetlight, or an overflowing trash bin—can be addressed quickly, efficiently, and transparently. We're working to make that a reality by providing real-time civic reporting tools that streamline issue resolution and ensure local governments are always responsive to their communities' needs.</p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?w=600&h=400&fit=crop" alt="Smart city technology" style="width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1);" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What We Do Section -->
+        <section class="section-white">
+            <div class="complaint-container">
+                <div class="section-header">
+                    <h2>What We Do</h2>
+                    <p>Our platform offers easy-to-use tools that help people and local governments work together to make important improvements in their community.</p>
+                </div>
+
+                <div class="what-we-do-grid">
+                    <div class="feature-card-enhanced">
+                        <div class="feature-icon-enhanced blue-bg">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Easy Mobile Reporting</h3>
+                        <p>Report issues instantly with just a photo, location tag, and brief description. Our mobile-first design makes civic engagement effortless.</p>
+                    </div>
+
+                    <div class="feature-card-enhanced">
+                        <div class="feature-icon-enhanced green-bg">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Real-Time Transparency</h3>
+                        <p>Track every report from submission to resolution with live updates, ensuring accountability between citizens and government.</p>
+                    </div>
+
+                    <div class="feature-card-enhanced">
+                        <div class="feature-icon-enhanced purple-bg">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3>Analytics & Insights</h3>
+                        <p>Powerful dashboard tools help municipalities prioritize issues, track performance, and make data-driven decisions for their communities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Impact by Numbers -->
+        <section class="section-gray">
+            <div class="complaint-container">
+                <div class="section-header">
+                    <h2>Impact by Numbers</h2>
+                </div>
+
+                <div class="stats-grid">
+                    <div>
+                        <div class="stat-large">10,000+</div>
+                        <div>Active Citizens</div>
+                    </div>
+                    <div>
+                        <div class="stat-large">5,280</div>
+                        <div>Issues Resolved</div>
+                    </div>
+                    <div>
+                        <div class="stat-large">25+</div>
+                        <div>Cities Covered</div>
+                    </div>
+                    <div>
+                        <div class="stat-large">48hrs</div>
+                        <div>Avg Response Time</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How We're Making an Impact -->
+        <section class="section-white">
+            <div class="complaint-container">
+                <div class="section-header">
+                    <h2>How We're Making an Impact</h2>
+                    <p>Our platform is revolutionizing the way cities respond to everyday issues by enabling direct, crowdsourced reporting from citizens, creating an environment of mutual accountability.</p>
+                </div>
+
+                <div class="impact-grid">
+                    <div class="impact-card citizens">
+                        <div class="impact-icon icon-blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3>For Citizens</h3>
+                        <p>Easy reporting, progress tracking, and real-time notifications keep you informed every step of the way.</p>
+                    </div>
+
+                    <div class="impact-card governments">
+                        <div class="impact-icon icon-green">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>For Governments</h3>
+                        <p>Centralized dashboard, automated routing, and efficient task management improve response times and operational efficiency.</p>
+                    </div>
+
+                    <div class="impact-card communities">
+                        <div class="impact-icon icon-purple">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>For Communities</h3>
+                        <p>Enhanced trust, faster problem resolution, and greater civic engagement create stronger, more responsive communities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community Trust & Engagement -->
+        <section class="section-gray">
+            <div class="complaint-container">
+                <div class="trust-grid">
+                    <div>
+                        <h2>Community Trust & Engagement</h2>
+                        <p>Through technology, we're bridging the gap between the people and the municipalities that serve them, creating smarter, more responsive cities where residents actively contribute to local improvements. This fosters greater trust, collaboration, and civic pride.</p>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&h=400&fit=crop" alt="Community engagement" style="width: 100%; height: auto; border-radius: 1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.1);" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why It Matters -->
+        <section class="section-white">
+            <div class="complaint-container">
+                <div style="text-align: center; max-width: 800px; margin: 0 auto;">
+                    <h2>Why It Matters</h2>
+                    <p style="font-size: 1.125rem; line-height: 1.75; margin-bottom: 2rem;">
+                        In today's fast-paced world, cities can't afford delays in responding to public issues. Our platform ensures that problems are addressed before they escalate, enhancing community satisfaction, transparency, and government accountability.
+                    </p>
+                    <p style="font-size: 1.125rem; line-height: 1.75;">
+                        We're not just providing a solution for today—we're laying the foundation for a more connected, transparent, and engaged tomorrow.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Us Section -->
+        <section class="cta-final">
+            <div class="complaint-container">
+                <h2>Join Us in Shaping the Future of Smart Cities</h2>
+                <p>Whether you're a citizen who wants to make a difference, or a city looking to better serve your community, our platform is here to help you create lasting change. Together, we can build smarter cities where problems are solved faster, and everyone's voice is heard.</p>
+                <div class="cta-buttons-grid">
+                    <a href="#" class="btn-primary" style="background: white; color: #2563eb; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500;">Report Your First Issue</a>
+                    <a href="#" class="btn-outline" style="border: 2px solid white; color: white; background: transparent; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500;">Track Issue Progress</a>
+                    <a href="#" class="btn-outline" style="border: 2px solid white; color: white; background: transparent; padding: 0.75rem 1.5rem; border-radius: 0.5rem; text-decoration: none; font-weight: 500;">Explore Community Map</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Section -->
+                <div class="footer-brand">
+                    <div class="brand">
+                        <div class="logo">
+                            <span>CS</span>
+                        </div>
+                        <span class="brand-name">CIVICSION</span>
+                    </div>
+                    <p class="footer-description">
+                        Empowering citizens to improve their communities through civic engagement.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- For Citizens -->
+                <div class="footer-column">
+                    <h3>For Citizens</h3>
+                    <ul>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="#">Report an Issue</a></li>
+                        <li><a href="#">View Map</a></li>
+                        <li><a href="#">Track Progress</a></li>
+                    </ul>
+                </div>
+
+                <!-- For Municipalities -->
+                <div class="footer-column">
+                    <h3>For Municipalities</h3>
+                    <ul>
+                        <li><a href="#">Admin Dashboard</a></li>
+                        <li><a href="#">Analytics</a></li>
+                        <li><a href="#">Department Management</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="contactus.html">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom">
+                <p>&copy; 2024 CIVICSION. Making communities better together.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
